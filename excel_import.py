@@ -1,64 +1,168 @@
 """
 excel_import.py - Excel (.xlsx) to SQLite import logic
 """
-import logging
 import re
+import logging
 import pandas as pd
-from typing import Tuple, Dict, Any
+from typing import Tuple, Dict, Any, List
 from config import STUDENT_FIELDS
 import database as db
 
 logger = logging.getLogger(__name__)
 
+# All keys must be slug-normalised (lowercase, only [a-z0-9_]).
 COLUMN_ALIASES = {
-    "id":                   "student_id",
-    "studentid":            "student_id",
-    "student_id":           "student_id",
-    "rollno":               "student_id",
-    "roll_no":              "student_id",
-    "school_student_id":    "student_id",
-    "university_regis_no":  "student_id",
+    # ── student_id ──────────────────────────────────────────────────────────
+    "id":                        "student_id",
+    "studentid":                 "student_id",
+    "student_id":                "student_id",
+    "rollno":                    "student_id",
+    "roll_no":                   "student_id",
+    "rollnumber":                "student_id",
+    "roll_number":               "student_id",
+    "regno":                     "student_id",
+    "reg_no":                    "student_id",
+    "regnumber":                 "student_id",
+    "reg_number":                "student_id",
+    "registrationno":            "student_id",
+    "registration_no":           "student_id",
+    "enrollmentno":              "student_id",
+    "enrollment_no":             "student_id",
+    "admissionno":               "student_id",
+    "admission_no":              "student_id",
+    "school_student_id":         "student_id",
+    "university_regis_no":       "student_id",
     "university_exam_symbol_no": "student_id",
-    "fullname":             "name",
-    "full_name":            "name",
-    "studentname":          "name",
-    "student_name":         "name",
-    "name":                 "name",
-    "faculty":              "faculty",
-    "program":              "program",
-    "course":               "program",
-    "program_semester":     "program_semester",
-    "semester":             "semester",
-    "sem":                  "semester",
-    "batch":                "batch",
-    "year":                 "batch",
-    "section":              "batch",
-    "address":              "address",
-    "phone":                "phone",
-    "mobile":               "phone",
-    "contact":              "phone",
-    "email":                "email",
-    "dob":                  "dob",
-    "dateofbirth":          "dob",
-    "date_of_birth":        "dob",
-    "birthdate":            "dob",
+    # ── name ────────────────────────────────────────────────────────────────
+    "name":                      "name",
+    "fullname":                  "name",
+    "full_name":                 "name",
+    "studentname":               "name",
+    "student_name":              "name",
+    "studentfullname":           "name",
+    "student_full_name":         "name",
+    # ── faculty ─────────────────────────────────────────────────────────────
+    "faculty":                   "faculty",
+    "school":                    "faculty",
+    "college":                   "faculty",
+    "department":                "faculty",
+    "dept":                      "faculty",
+    # ── program ─────────────────────────────────────────────────────────────
+    "program":                   "program",
+    "programme":                 "program",
+    "course":                    "program",
+    "degree":                    "program",
+    "major":                     "program",
+    "stream":                    "program",
+    # ── program_semester (virtual — parsed into program/semester/batch) ─────
+    "program_semester":          "program_semester",
+    # ── semester ────────────────────────────────────────────────────────────
+    "semester":                  "semester",
+    "sem":                       "semester",
+    "semno":                     "semester",
+    "sem_no":                    "semester",
+    "semnum":                    "semester",
+    "year_of_study":             "semester",
+    "levelofstudies":            "semester",
+    # ── batch ───────────────────────────────────────────────────────────────
+    "batch":                     "batch",
+    "year":                      "batch",
+    "section":                   "batch",
+    "intake":                    "batch",
+    "admissionyear":             "batch",
+    "admission_year":            "batch",
+    "joinedyear":                "batch",
+    "joined_year":               "batch",
+    # ── address ─────────────────────────────────────────────────────────────
+    "address":                   "address",
+    "permanentaddress":          "address",
+    "permanent_address":         "address",
+    "homeaddress":               "address",
+    "home_address":              "address",
+    # ── phone ───────────────────────────────────────────────────────────────
+    "phone":                     "phone",
+    "phoneno":                   "phone",
+    "phone_no":                  "phone",
+    "phonenumber":               "phone",
+    "phone_number":              "phone",
+    "mobile":                    "phone",
+    "mobileno":                  "phone",
+    "mobile_no":                 "phone",
+    "mobilenumber":              "phone",
+    "mobile_number":             "phone",
+    "contact":                   "phone",
+    "contactno":                 "phone",
+    "contact_no":                "phone",
+    "contactnumber":             "phone",
+    "tel":                       "phone",
+    "telephone":                 "phone",
+    # ── email ───────────────────────────────────────────────────────────────
+    "email":                     "email",
+    "emailaddress":              "email",
+    "email_address":             "email",
+    "mail":                      "email",
+    # ── dob ─────────────────────────────────────────────────────────────────
+    "dob":                       "dob",
+    "dateofbirth":               "dob",
+    "date_of_birth":             "dob",
+    "birthdate":                 "dob",
+    "birth_date":                "dob",
+    "birthday":                  "dob",
+    "born":                      "dob",
+    "d_o_b":                     "dob",
+    "dobdate":                   "dob",
+}
+
+# Columns that appear in Excel for display/numbering only — ignored, no warning.
+_IGNORE_COLS = {
+    "sn", "s_no", "sr", "srno", "serialno", "serial_no",
+    "slno", "sl_no", "no",
+    "program_semester",   # virtual — expanded into program/semester/batch
 }
 
 
-def _normalise_columns(df: pd.DataFrame) -> pd.DataFrame:
-    normalized = []
-    for col in df.columns:
-        name = str(col).strip().lower()
-        name = re.sub(r"[^0-9a-z]+", "_", name)
-        name = re.sub(r"_+", "_", name).strip("_")
-        normalized.append(name)
+def _slug(text: str) -> str:
+    """Lowercase; replace every run of non-alphanumeric chars with a single _."""
+    return re.sub(r"[^a-z0-9]+", "_", text.strip().lower()).strip("_")
 
-    df.columns = normalized
-    rename_map = {c: COLUMN_ALIASES[c] for c in df.columns if c in COLUMN_ALIASES}
+
+def _normalise_columns(df: pd.DataFrame) -> pd.DataFrame:
+    slugged = [_slug(c) for c in df.columns]
+    rename_map = {slug: COLUMN_ALIASES[slug] for slug in slugged if slug in COLUMN_ALIASES}
+    df.columns = slugged
     return df.rename(columns=rename_map)
 
 
+def _deduplicate_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """When multiple columns share the same name after renaming, coalesce them
+    (first non-NaN, non-empty value wins per row) then drop the duplicates."""
+    counts: dict = {}
+    for col in df.columns:
+        counts[col] = counts.get(col, 0) + 1
+
+    dupes = [col for col, count in counts.items() if count > 1]
+    if not dupes:
+        return df
+
+    for col in dupes:
+        dup_df = df.loc[:, df.columns == col]
+
+        def _first_valid(row):
+            for v in row:
+                if pd.notna(v) and str(v).strip():
+                    return str(v).strip()
+            return ""
+
+        coalesced = dup_df.apply(_first_valid, axis=1)
+        df = df.loc[:, df.columns != col].copy()
+        df.insert(0, col, coalesced)
+        logger.info("Merged %d duplicate '%s' columns into one.", len(dup_df.columns), col)
+
+    return df
+
+
 def _parse_program_semester(value: str) -> Dict[str, str]:
+    """Parse a combined cell like 'BCA 2nd Sem 2019' into program/semester/batch."""
     value = str(value).strip()
     if not value:
         return {"program": "", "semester": "", "batch": ""}
@@ -67,15 +171,15 @@ def _parse_program_semester(value: str) -> Dict[str, str]:
     program = semester = batch = ""
 
     if len(tokens) >= 4 and tokens[-1].isdigit() and tokens[-2].lower() == "sem":
-        program = " ".join(tokens[:-3])
+        program  = " ".join(tokens[:-3])
         semester = " ".join(tokens[-3:-1])
-        batch = tokens[-1]
+        batch    = tokens[-1]
     elif len(tokens) >= 3 and tokens[-1].isdigit():
-        program = " ".join(tokens[:-2])
+        program  = " ".join(tokens[:-2])
         semester = tokens[-2]
-        batch = tokens[-1]
+        batch    = tokens[-1]
     elif len(tokens) >= 2:
-        program = tokens[0]
+        program  = tokens[0]
         semester = " ".join(tokens[1:])
     else:
         program = tokens[0]
@@ -84,24 +188,31 @@ def _parse_program_semester(value: str) -> Dict[str, str]:
 
 
 def _prepare_records(df: pd.DataFrame) -> pd.DataFrame:
-    if "program_semester" in df.columns:
-        parsed = df["program_semester"].fillna("").astype(str).apply(_parse_program_semester)
-        if "program" not in df.columns:
-            df["program"] = ""
-        if "semester" not in df.columns:
-            df["semester"] = ""
-        if "batch" not in df.columns:
-            df["batch"] = ""
+    """Expand program_semester virtual column into program, semester, batch."""
+    if "program_semester" not in df.columns:
+        return df
 
-        for idx, values in parsed.items():
-            if not str(df.at[idx, "program"]).strip():
-                df.at[idx, "program"] = values["program"]
-            if not str(df.at[idx, "semester"]).strip():
-                df.at[idx, "semester"] = values["semester"]
-            if not str(df.at[idx, "batch"]).strip():
-                df.at[idx, "batch"] = values["batch"]
+    parsed = df["program_semester"].fillna("").astype(str).apply(_parse_program_semester)
+    for field in ("program", "semester", "batch"):
+        if field not in df.columns:
+            df[field] = ""
+
+    for idx, values in parsed.items():
+        for field in ("program", "semester", "batch"):
+            if not str(df.at[idx, field]).strip():
+                df.at[idx, field] = values[field]
 
     return df
+
+
+def _warn_unknown_columns(df: pd.DataFrame) -> None:
+    known = set(STUDENT_FIELDS) | _IGNORE_COLS
+    unknown = [c for c in df.columns if c not in known]
+    if unknown:
+        logger.warning(
+            "Excel columns not mapped to any DB field (ignored): %s",
+            ", ".join(unknown),
+        )
 
 
 def import_excel(path: str) -> Tuple[bool, str, Dict[str, Any]]:
@@ -114,20 +225,27 @@ def import_excel(path: str) -> Tuple[bool, str, Dict[str, Any]]:
         return False, "Excel file contains no data.", {}
 
     df = _normalise_columns(df)
+    df = _deduplicate_columns(df)
     df = df.fillna("")
     df = _prepare_records(df)
+    _warn_unknown_columns(df)
 
-    if "student_id" not in df.columns or df["student_id"].astype(str).str.strip().eq("").all():
+    if "student_id" not in df.columns or df["student_id"].str.strip().eq("").all():
         return False, (
             "Excel file must contain a Student ID column. "
-            "Accepted names include: School Student ID, University Regis. No, University Exam Symbol No., id, student_id, rollno, roll_no."
+            "Accepted names (case-insensitive, punctuation ignored): "
+            "School Student ID, University Regis. No, University Exam Symbol No., "
+            "id, student_id, Roll No., Reg. No., Enrollment No."
         ), {}
 
     records = df.to_dict(orient="records")
     stats = db.upsert_students(records)
 
     msg = (
-        f"Import complete — {stats['inserted']} inserted, {stats['updated']} updated, {stats['skipped']} skipped."
+        f"Import complete — "
+        f"{stats['inserted']} inserted, "
+        f"{stats['updated']} updated, "
+        f"{stats['skipped']} skipped."
     )
     logger.info(msg)
     return True, msg, stats
@@ -136,7 +254,21 @@ def import_excel(path: str) -> Tuple[bool, str, Dict[str, Any]]:
 def get_excel_preview(path: str, rows: int = 5) -> Tuple[bool, Any, str]:
     try:
         df = pd.read_excel(path, dtype=str, nrows=rows)
-        df = _normalise_columns(df).fillna("")
+        df = _normalise_columns(df)
+        df = _deduplicate_columns(df)
+        df = df.fillna("")
         return True, df, ""
     except Exception as exc:
         return False, None, str(exc)
+
+
+def get_recognised_columns(path: str) -> Tuple[List[str], List[str]]:
+    """Return (mapped_cols, unmapped_cols) for a given Excel file."""
+    try:
+        df = pd.read_excel(path, dtype=str, nrows=0)
+    except Exception:
+        return [], []
+    slugged  = [_slug(c) for c in df.columns]
+    mapped   = [s for s in slugged if s in COLUMN_ALIASES]
+    unmapped = [s for s in slugged if s not in COLUMN_ALIASES and s not in _IGNORE_COLS]
+    return mapped, unmapped
