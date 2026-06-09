@@ -205,3 +205,94 @@ def get_distinct_values(column: str) -> List[str]:
 def get_student_count() -> int:
     with _conn() as con:
         return con.execute("SELECT COUNT(*) FROM students").fetchone()[0]
+
+
+# ─────────────────────────── Internal Marks ────────────────────────────────
+
+def init_marks_db() -> None:
+    with _conn() as con:
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS internal_marks (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                student_id  TEXT    NOT NULL,
+                course_code TEXT    NOT NULL,
+                assignment  INTEGER NOT NULL DEFAULT 0,
+                attendance  INTEGER NOT NULL DEFAULT 0,
+                examination INTEGER NOT NULL DEFAULT 0,
+                created_at  TEXT    DEFAULT (datetime('now')),
+                updated_at  TEXT    DEFAULT (datetime('now')),
+                UNIQUE(student_id, course_code)
+            )
+        """)
+        con.execute("""
+            CREATE INDEX IF NOT EXISTS idx_marks_course
+            ON internal_marks(course_code)
+        """)
+    logger.info("Internal marks table initialised")
+
+
+def upsert_mark(student_id: str, course_code: str,
+                assignment: int, attendance: int, examination: int) -> None:
+    with _conn() as con:
+        con.execute("""
+            INSERT INTO internal_marks
+                (student_id, course_code, assignment, attendance, examination)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(student_id, course_code) DO UPDATE SET
+                assignment  = excluded.assignment,
+                attendance  = excluded.attendance,
+                examination = excluded.examination,
+                updated_at  = datetime('now')
+        """, (student_id, course_code, assignment, attendance, examination))
+
+
+def get_marks_for_subject(course_code: str, semester: str = "", batch: str = "") -> List[Dict]:
+    """Return students (filtered by semester/batch) with their marks for course_code.
+    Students with no mark entry get zeros via LEFT JOIN."""
+    conditions = ["1=1"]
+    params: List[Any] = [course_code]
+    if semester:
+        conditions.append("s.semester = ?")
+        params.append(semester)
+    if batch:
+        conditions.append("s.batch = ?")
+        params.append(batch)
+    where = " AND ".join(conditions)
+    with _conn() as con:
+        rows = con.execute(f"""
+            SELECT s.student_id, s.name, s.semester, s.batch,
+                   COALESCE(m.assignment,  0) AS assignment,
+                   COALESCE(m.attendance,  0) AS attendance,
+                   COALESCE(m.examination, 0) AS examination,
+                   COALESCE(m.assignment,0) + COALESCE(m.attendance,0)
+                       + COALESCE(m.examination,0) AS total
+            FROM students s
+            LEFT JOIN internal_marks m
+                ON s.student_id = m.student_id AND m.course_code = ?
+            WHERE {where}
+            ORDER BY s.name
+        """, params).fetchall()
+    return [dict(r) for r in rows]
+
+
+def get_student_marks(student_id: str) -> List[Dict]:
+    """All mark entries for one student across all subjects."""
+    with _conn() as con:
+        rows = con.execute("""
+            SELECT course_code, assignment, attendance, examination,
+                   assignment + attendance + examination AS total,
+                   updated_at
+            FROM internal_marks
+            WHERE student_id = ?
+            ORDER BY course_code
+        """, (student_id,)).fetchall()
+    return [dict(r) for r in rows]
+
+
+def get_courses_with_marks() -> List[str]:
+    """Distinct course codes that have at least one mark entered."""
+    with _conn() as con:
+        rows = con.execute(
+            "SELECT DISTINCT course_code FROM internal_marks ORDER BY course_code"
+        ).fetchall()
+    return [r[0] for r in rows]
