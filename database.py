@@ -246,12 +246,16 @@ def upsert_mark(student_id: str, course_code: str,
         """, (student_id, course_code, assignment, attendance, examination))
 
 
-def get_marks_for_subject(course_code: str, semester: str = "", batch: str = "") -> List[Dict]:
-    """Return students (filtered by semester/batch) with their marks for course_code.
-    Students with no mark entry get zeros via LEFT JOIN."""
+def get_marks_for_subject(course_code: str, semester: str = "", batch: str = "",
+                          history_mode: bool = False) -> List[Dict]:
+    """Return students with their marks for course_code via LEFT JOIN.
+
+    history_mode=True skips the semester filter so students who have since
+    advanced to a higher semester still appear against their old marks.
+    """
     conditions = ["1=1"]
     params: List[Any] = [course_code]
-    if semester:
+    if semester and not history_mode:
         conditions.append("s.semester = ?")
         params.append(semester)
     if batch:

@@ -73,7 +73,6 @@ def create_sample_templates():
     from docx.enum.text import WD_ALIGN_PARAGRAPH
     from docx.oxml.ns import qn
     from docx.oxml import OxmlElement
-    import copy
 
     def set_cell_bg(cell, hex_color):
         tc = cell._tc
@@ -157,7 +156,8 @@ def create_sample_templates():
 
     for col in tbl.columns:
         for cell in col.cells:
-            cell.paragraphs[0].runs[0].font.size = Pt(10) if cell.paragraphs[0].runs else None
+            if cell.paragraphs[0].runs:
+                cell.paragraphs[0].runs[0].font.size = Pt(10)
 
     doc.add_paragraph()
     doc.add_paragraph()

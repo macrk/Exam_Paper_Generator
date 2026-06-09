@@ -28,8 +28,23 @@ DATA_START_ROW = 11   # first student row in the template
 TEMPLATE_DATA_ROWS = 7  # blank rows (11-17) in the original template
 SIG_ROWS_COUNT = 6    # signature section rows (18-23 in the original)
 
+SYLLABUS_CUTOFF = 2082        # batch >= this year → new_syllabus
+_VALID_TABLES   = {"new_syllabus", "old_syllabus"}
+
 _ORDINALS = {1:"1st",2:"2nd",3:"3rd",4:"4th",5:"5th",6:"6th",7:"7th",8:"8th"}
 _WORD_ORDINALS = {1:"First",2:"Second",3:"Third",4:"Fourth",5:"Fifth",6:"Sixth",7:"Seventh",8:"Eighth"}
+
+# Subjects that use a single Internal Assessment (100) column instead of the
+# standard Assignment / Attendance / Examination breakdown
+_SINGLE_ASSESS_SUBJECTS = {"BCA 106"}
+
+# Default max marks per component
+_DEFAULT_MARKS = {"assignment": 5, "attendance": 5, "examination": 10, "total": 20}
+
+# Per-subject overrides — add any subject with non-standard marks ranges here
+_CUSTOM_MARKS = {
+    "CACS203": {"assignment": 10, "attendance": 10, "examination": 20, "total": 40},
+}
 
 # Map student.semester text → integer (handles "2nd Sem", "2nd", "2", etc.)
 _SEM_TEXT_TO_NUM = {
@@ -37,6 +52,24 @@ _SEM_TEXT_TO_NUM = {
     **{f"{o} Semester": n for n, o in _ORDINALS.items()},
     **{str(n): n for n in range(1, 9)},
 }
+
+
+def is_single_assessment(course_code: str) -> bool:
+    """Return True if the subject uses a single Internal Assessment (100) column."""
+    return course_code in _SINGLE_ASSESS_SUBJECTS
+
+
+def get_marks_config(course_code: str) -> dict:
+    """Return max-marks config for a subject (assignment, attendance, examination, total)."""
+    return _CUSTOM_MARKS.get(course_code, _DEFAULT_MARKS)
+
+
+def syllabus_for_batch(batch: str) -> str:
+    """Return 'new_syllabus' for batch >= 2082, else 'old_syllabus'."""
+    try:
+        return "new_syllabus" if int(batch) >= SYLLABUS_CUTOFF else "old_syllabus"
+    except (ValueError, TypeError):
+        return "new_syllabus"
 
 
 def sem_text_to_num(sem_text) -> Optional[int]:
@@ -59,26 +92,30 @@ def sem_label_long(sem_num: int) -> str:
 
 # ──────────────────────────── Subject queries ──────────────────────────────
 
-def get_semesters() -> List[int]:
-    """All distinct semester numbers in new_syllabus."""
+def get_semesters(table: str = "new_syllabus") -> List[int]:
+    """All distinct semester numbers in the given syllabus table."""
+    if table not in _VALID_TABLES:
+        table = "new_syllabus"
     conn = sqlite3.connect(SUBJECTS_DB)
     try:
         rows = conn.execute(
-            "SELECT DISTINCT semester FROM new_syllabus ORDER BY semester"
+            f"SELECT DISTINCT semester FROM {table} WHERE semester > 0 ORDER BY semester"
         ).fetchall()
     finally:
         conn.close()
     return [r[0] for r in rows]
 
 
-def get_subjects(semester_num: int) -> List[Dict]:
-    """Subjects for a semester from new_syllabus."""
+def get_subjects(semester_num: int, table: str = "new_syllabus") -> List[Dict]:
+    """Subjects for a semester from the given syllabus table."""
+    if table not in _VALID_TABLES:
+        table = "new_syllabus"
     conn = sqlite3.connect(SUBJECTS_DB)
     conn.row_factory = sqlite3.Row
     try:
         rows = conn.execute(
-            "SELECT course_code, subject_name, subject_type "
-            "FROM new_syllabus WHERE semester=? ORDER BY id",
+            f"SELECT course_code, subject_name, subject_type "
+            f"FROM {table} WHERE semester=? ORDER BY id",
             (semester_num,),
         ).fetchall()
     finally:
@@ -86,14 +123,16 @@ def get_subjects(semester_num: int) -> List[Dict]:
     return [dict(r) for r in rows]
 
 
-def get_subject(course_code: str) -> Optional[Dict]:
-    """Single subject by course_code."""
+def get_subject(course_code: str, table: str = "new_syllabus") -> Optional[Dict]:
+    """Single subject by course_code from the given syllabus table."""
+    if table not in _VALID_TABLES:
+        table = "new_syllabus"
     conn = sqlite3.connect(SUBJECTS_DB)
     conn.row_factory = sqlite3.Row
     try:
         row = conn.execute(
-            "SELECT course_code, subject_name, subject_type, semester "
-            "FROM new_syllabus WHERE course_code=?",
+            f"SELECT course_code, subject_name, subject_type, semester "
+            f"FROM {table} WHERE course_code=?",
             (course_code,),
         ).fetchone()
     finally:
@@ -276,22 +315,32 @@ def generate_marks_sheet(
     # ── Column header rows (9-10) ─────────────────────────────────────────
     hdr_font  = Font(bold=True, color="FFFFFF", size=10, name="Calibri")
     hdr_font2 = Font(bold=True, color="FFFFFF", size=9,  name="Calibri")
+    single_assess = course_code in _SINGLE_ASSESS_SUBJECTS
+    cfg = get_marks_config(course_code)
 
     ws.merge_cells("A9:A10"); ws.merge_cells("B9:B10")
-    ws.merge_cells("C9:E9");  ws.merge_cells("F9:F10")
 
-    for col, text in [(1, "S.No."), (2, "Name of Student"),
-                      (3, "Internal Evaluation"), (6, "Total")]:
-        cell = ws.cell(9, col, text)
-        cell.font = hdr_font; cell.fill = _HDR_FILL
-        cell.alignment = _CENTER; cell.border = _BORDER_THIN
-
-    for col, text in [(3, "Assignment\n(≤5)"),
-                      (4, "Attendance\n(≤5)"),
-                      (5, "Examination\n(≤10)")]:
-        cell = ws.cell(10, col, text)
-        cell.font = hdr_font2; cell.fill = _HDR_FILL
-        cell.alignment = _CENTER; cell.border = _BORDER_THIN
+    if single_assess:
+        # C-F merged across both header rows; no separate Total column
+        ws.merge_cells("C9:F10")
+        for col, text in [(1, "S.No."), (2, "Name of Student"),
+                          (3, "Internal Assessment\n(100)")]:
+            cell = ws.cell(9, col, text)
+            cell.font = hdr_font; cell.fill = _HDR_FILL
+            cell.alignment = _CENTER; cell.border = _BORDER_THIN
+    else:
+        ws.merge_cells("C9:E9"); ws.merge_cells("F9:F10")
+        for col, text in [(1, "S.No."), (2, "Name of Student"),
+                          (3, "Internal Evaluation"), (6, "Total")]:
+            cell = ws.cell(9, col, text)
+            cell.font = hdr_font; cell.fill = _HDR_FILL
+            cell.alignment = _CENTER; cell.border = _BORDER_THIN
+        for col, text in [(3, f"Assignment\n({cfg['assignment']})"),
+                          (4, f"Attendance\n({cfg['attendance']})"),
+                          (5, f"Examination\n({cfg['examination']})")]:
+            cell = ws.cell(10, col, text)
+            cell.font = hdr_font2; cell.fill = _HDR_FILL
+            cell.alignment = _CENTER; cell.border = _BORDER_THIN
 
     ws.row_dimensions[9].height  = 16
     ws.row_dimensions[10].height = 26
@@ -305,19 +354,24 @@ def generate_marks_sheet(
         ws.row_dimensions[r].height = 15
 
         for col in range(1, _NCOLS + 1):
-            ws.cell(r, col).fill   = fill
-            ws.cell(r, col).border = _BORDER_THIN
-            ws.cell(r, col).font   = Font(size=10, name="Calibri")
+            ws.cell(r, col).fill      = fill
+            ws.cell(r, col).border    = _BORDER_THIN
+            ws.cell(r, col).font      = Font(size=10, name="Calibri")
             ws.cell(r, col).alignment = _CENTER
 
-        ws.cell(r, 1).value = i + 1
-        ws.cell(r, 2).value = stu.get("name", "")
+        ws.cell(r, 1).value     = i + 1
+        ws.cell(r, 2).value     = stu.get("name", "")
         ws.cell(r, 2).alignment = _LEFT
-        ws.cell(r, 3).value = int(stu.get("assignment",  0))
-        ws.cell(r, 4).value = int(stu.get("attendance",  0))
-        ws.cell(r, 5).value = int(stu.get("examination", 0))
-        ws.cell(r, 6).value = int(stu.get("total",       0))
-        ws.cell(r, 6).font  = Font(bold=True, size=10, name="Calibri")
+
+        if single_assess:
+            ws.merge_cells(f"C{r}:F{r}")
+            ws.cell(r, 3).value = int(stu.get("total", 0))
+        else:
+            ws.cell(r, 3).value = int(stu.get("assignment",  0))
+            ws.cell(r, 4).value = int(stu.get("attendance",  0))
+            ws.cell(r, 5).value = int(stu.get("examination", 0))
+            ws.cell(r, 6).value = int(stu.get("total",       0))
+            ws.cell(r, 6).font  = Font(bold=True, size=10, name="Calibri")
 
     # ── Signature section (no borders) ───────────────────────────────────────
     def sig_row(r, left_text, right_text, bold=False, height=14):

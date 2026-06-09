@@ -5,7 +5,9 @@ import re
 import logging
 import pandas as pd
 from typing import Tuple, Dict, Any, List
-from config import STUDENT_FIELDS
+import openpyxl
+from openpyxl.styles import Font, PatternFill, Alignment
+from config import STUDENT_FIELDS, FIELD_LABELS
 import database as db
 
 logger = logging.getLogger(__name__)
@@ -75,6 +77,7 @@ COLUMN_ALIASES = {
     "joined_year":               "batch",
     # ── address ─────────────────────────────────────────────────────────────
     "address":                   "address",
+    "address_1":                 "address",
     "permanentaddress":          "address",
     "permanent_address":         "address",
     "homeaddress":               "address",
@@ -118,6 +121,7 @@ _IGNORE_COLS = {
     "sn", "s_no", "sr", "srno", "serialno", "serial_no",
     "slno", "sl_no", "no",
     "program_semester",   # virtual — expanded into program/semester/batch
+    "address_2",          # secondary address line — ignored after address_1 is mapped
 }
 
 
@@ -199,8 +203,14 @@ def _prepare_records(df: pd.DataFrame) -> pd.DataFrame:
 
     for idx, values in parsed.items():
         for field in ("program", "semester", "batch"):
-            if not str(df.at[idx, field]).strip():
-                df.at[idx, field] = values[field]
+            current = str(df.at[idx, field]).strip()
+            parsed_val = values[field]
+            # For batch: prefer a 4-digit year from program_semester over a
+            # section letter (e.g. "A") that came from a "Section" column.
+            if field == "batch" and parsed_val.isdigit() and not current.isdigit():
+                df.at[idx, field] = parsed_val
+            elif not current:
+                df.at[idx, field] = parsed_val
 
     return df
 
@@ -215,9 +225,24 @@ def _warn_unknown_columns(df: pd.DataFrame) -> None:
         )
 
 
+def _read_excel_df(path: str) -> pd.DataFrame:
+    """Read an Excel or HTML-masquerading-as-xls file into a DataFrame."""
+    p = str(path).lower()
+    if p.endswith(".xls"):
+        # Try real xls first; fall back to HTML (Microsoft's HTML-as-xls export).
+        try:
+            return pd.read_excel(path, dtype=str, engine="xlrd")
+        except Exception:
+            tables = pd.read_html(path)
+            if not tables:
+                raise ValueError("No tables found in HTML-format .xls file.")
+            return tables[0].astype(str).replace("nan", "")
+    return pd.read_excel(path, dtype=str)
+
+
 def import_excel(path: str) -> Tuple[bool, str, Dict[str, Any]]:
     try:
-        df = pd.read_excel(path, dtype=str)
+        df = _read_excel_df(path)
     except Exception as exc:
         return False, f"Cannot read Excel file: {exc}", {}
 
@@ -253,7 +278,7 @@ def import_excel(path: str) -> Tuple[bool, str, Dict[str, Any]]:
 
 def get_excel_preview(path: str, rows: int = 5) -> Tuple[bool, Any, str]:
     try:
-        df = pd.read_excel(path, dtype=str, nrows=rows)
+        df = _read_excel_df(path).head(rows)
         df = _normalise_columns(df)
         df = _deduplicate_columns(df)
         df = df.fillna("")
@@ -265,10 +290,43 @@ def get_excel_preview(path: str, rows: int = 5) -> Tuple[bool, Any, str]:
 def get_recognised_columns(path: str) -> Tuple[List[str], List[str]]:
     """Return (mapped_cols, unmapped_cols) for a given Excel file."""
     try:
-        df = pd.read_excel(path, dtype=str, nrows=0)
+        df = _read_excel_df(path).head(0)
     except Exception:
         return [], []
     slugged  = [_slug(c) for c in df.columns]
     mapped   = [s for s in slugged if s in COLUMN_ALIASES]
     unmapped = [s for s in slugged if s not in COLUMN_ALIASES and s not in _IGNORE_COLS]
     return mapped, unmapped
+
+
+def export_students_excel(path: str) -> Tuple[bool, str]:
+    """Export all current students to a pre-filled xlsx template.
+
+    Column headers use FIELD_LABELS display names so the file can be
+    re-imported via import_excel() without any manual column renaming.
+    """
+    try:
+        students = db.get_all_students()
+        data = [{f: s.get(f, "") for f in STUDENT_FIELDS} for s in students]
+        df = pd.DataFrame(data, columns=STUDENT_FIELDS)
+        df.rename(columns=FIELD_LABELS, inplace=True)
+
+        col_widths = [14, 26, 22, 20, 12, 10, 26, 16, 30, 16]
+
+        with pd.ExcelWriter(path, engine="openpyxl") as writer:
+            df.to_excel(writer, index=False, sheet_name="Students")
+            ws = writer.sheets["Students"]
+            hdr_fill = PatternFill("solid", fgColor="1F3864")
+            hdr_font = Font(bold=True, color="FFFFFF", size=11)
+            for col_idx in range(1, len(df.columns) + 1):
+                cell = ws.cell(1, col_idx)
+                cell.font = hdr_font
+                cell.fill = hdr_fill
+                cell.alignment = Alignment(horizontal="center", vertical="center")
+                ws.column_dimensions[cell.column_letter].width = col_widths[col_idx - 1]
+            ws.row_dimensions[1].height = 22
+
+        return True, f"Exported {len(students)} student(s)."
+    except Exception as exc:
+        logger.exception("export_students_excel failed: %s", exc)
+        return False, str(exc)
