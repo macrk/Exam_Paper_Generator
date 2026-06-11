@@ -9,6 +9,7 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from config import STUDENT_FIELDS, FIELD_LABELS
 import database as db
+from utils import clean_phone
 
 logger = logging.getLogger(__name__)
 
@@ -212,6 +213,9 @@ def _prepare_records(df: pd.DataFrame) -> pd.DataFrame:
             elif not current:
                 df.at[idx, field] = parsed_val
 
+    if "phone" in df.columns:
+        df["phone"] = df["phone"].apply(lambda v: clean_phone(str(v)))
+
     return df
 
 
@@ -299,14 +303,17 @@ def get_recognised_columns(path: str) -> Tuple[List[str], List[str]]:
     return mapped, unmapped
 
 
-def export_students_excel(path: str) -> Tuple[bool, str]:
-    """Export all current students to a pre-filled xlsx template.
+def export_students_excel(path: str, students: List[Dict] = None) -> Tuple[bool, str]:
+    """Export students to xlsx.
 
+    If *students* is provided, only those records are exported (e.g. the
+    currently filtered view). Otherwise all students in the DB are exported.
     Column headers use FIELD_LABELS display names so the file can be
     re-imported via import_excel() without any manual column renaming.
     """
     try:
-        students = db.get_all_students()
+        if students is None:
+            students = db.get_all_students()
         data = [{f: s.get(f, "") for f in STUDENT_FIELDS} for s in students]
         df = pd.DataFrame(data, columns=STUDENT_FIELDS)
         df.rename(columns=FIELD_LABELS, inplace=True)
@@ -326,7 +333,7 @@ def export_students_excel(path: str) -> Tuple[bool, str]:
                 ws.column_dimensions[cell.column_letter].width = col_widths[col_idx - 1]
             ws.row_dimensions[1].height = 22
 
-        return True, f"Exported {len(students)} student(s)."
+        return True, f"Exported {len(data)} student(s)."
     except Exception as exc:
         logger.exception("export_students_excel failed: %s", exc)
         return False, str(exc)

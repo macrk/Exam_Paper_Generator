@@ -18,6 +18,7 @@ import student_manager as sm
 import marks_engine as me
 import marks_import as mi
 import exam_sheet_engine as ese
+import generate_engine as ge
 from config import *
 from utils import open_folder, open_file, truncate
 
@@ -100,19 +101,38 @@ class StudentFormDialog(ctk.CTkToplevel):
         form = CardFrame(self)
         form.pack(fill="both", expand=True, padx=20, pady=10)
 
-        self._entries: Dict[str, ctk.CTkEntry] = {}
+        self._entries: Dict[str, Any] = {}
+        _sem_labels = [me.sem_display_label(n) for n in range(1, 9)]
         for idx, field in enumerate(STUDENT_FIELDS):
             label = FIELD_LABELS.get(field, field)
             ctk.CTkLabel(form, text=label, font=FONT_BODY,
                          text_color=COLOR_SUBTEXT, anchor="w").grid(
                 row=idx, column=0, padx=(16, 8), pady=5, sticky="w")
-            ent = ctk.CTkEntry(form, width=280, font=FONT_BODY,
-                               fg_color=COLOR_ENTRY_BG,
-                               border_color=COLOR_BORDER)
-            ent.grid(row=idx, column=1, padx=(0, 16), pady=5, sticky="ew")
-            if data:
-                ent.insert(0, str(data.get(field, "") or ""))
-            self._entries[field] = ent
+            if field == "semester":
+                current = ""
+                if data:
+                    raw = str(data.get("semester", "") or "")
+                    try:
+                        current = me.sem_display_label(int(raw))
+                    except (ValueError, TypeError):
+                        current = _sem_labels[0]
+                var = ctk.StringVar(value=current or _sem_labels[0])
+                w = ctk.CTkComboBox(
+                    form, variable=var, values=_sem_labels,
+                    width=280, font=FONT_BODY,
+                    fg_color=COLOR_ENTRY_BG, button_color=COLOR_ACCENT,
+                    dropdown_fg_color=COLOR_CARD,
+                )
+                w.grid(row=idx, column=1, padx=(0, 16), pady=5, sticky="ew")
+                self._entries[field] = w
+            else:
+                ent = ctk.CTkEntry(form, width=280, font=FONT_BODY,
+                                   fg_color=COLOR_ENTRY_BG,
+                                   border_color=COLOR_BORDER)
+                ent.grid(row=idx, column=1, padx=(0, 16), pady=5, sticky="ew")
+                if data:
+                    ent.insert(0, str(data.get(field, "") or ""))
+                self._entries[field] = ent
 
         form.grid_columnconfigure(1, weight=1)
 
@@ -157,7 +177,7 @@ class ExamSheetDialog(ctk.CTkToplevel):
             ("Exam Type",     "_exam_type",     "combo",  ese.EXAM_TYPES),
             ("Full Marks",    "_full_marks",     "entry",  "100"),
             ("Date of Exam",  "_date_of_exam",   "entry",  ""),
-            ("Academic Year", "_academic_year",  "entry",  "2082"),
+            ("Academic Year", "_academic_year",  "entry",  str(NEPALI_YEAR)),
             ("Semester",      "_semester",       "entry",  semester_text),
             ("Program",       "_program",        "entry",  program),
         ]
@@ -226,6 +246,60 @@ class ExamSheetDialog(ctk.CTkToplevel):
             "program":       self._get("_program"),
             "subject_label": self._subject_label,
             "course_code":   self._course_code,
+        }
+        self.destroy()
+
+
+# ─────────────────────────── Viva Export Dialog ────────────────────────────
+
+class VivaExportDialog(ctk.CTkToplevel):
+    """Collects Internal Subject Teacher and Subject Expert names before exporting the viva sheet."""
+
+    def __init__(self, master, subject_name: str = "", course_code: str = ""):
+        super().__init__(master)
+        self.title("Export Practical Assessment Sheet")
+        self.geometry("480x260")
+        self.resizable(False, False)
+        self.grab_set()
+        self.result: Optional[Dict] = None
+
+        self.configure(fg_color=COLOR_BG)
+        ctk.CTkLabel(self, text="Practical Assessment Sheet",
+                     font=FONT_HEADING, text_color=COLOR_TEXT).pack(pady=(20, 4))
+        ctk.CTkLabel(self, text=f"{course_code}  –  {subject_name}",
+                     font=FONT_SMALL, text_color=COLOR_SUBTEXT).pack(pady=(0, 8))
+        Separator(self).pack(fill="x", padx=20)
+
+        form = CardFrame(self)
+        form.pack(fill="both", expand=True, padx=20, pady=10)
+        form.grid_columnconfigure(1, weight=1)
+
+        self._widgets: Dict[str, ctk.CTkEntry] = {}
+        for idx, (label, attr) in enumerate([
+            ("Internal Teacher Name", "_teacher"),
+            ("Subject Expert Name",   "_expert"),
+        ]):
+            ctk.CTkLabel(form, text=label, font=FONT_BODY,
+                         text_color=COLOR_SUBTEXT, anchor="w").grid(
+                row=idx, column=0, padx=(16, 8), pady=10, sticky="w")
+            ent = ctk.CTkEntry(form, width=250, font=FONT_BODY,
+                               fg_color=COLOR_ENTRY_BG, border_color=COLOR_BORDER)
+            ent.grid(row=idx, column=1, padx=(0, 16), pady=10, sticky="ew")
+            self._widgets[attr] = ent
+
+        btn_row = ctk.CTkFrame(self, fg_color="transparent")
+        btn_row.pack(pady=12)
+        IconButton(btn_row, text="Cancel", icon="✕",
+                   fg_color=COLOR_CARD, hover_color=COLOR_HOVER,
+                   command=self.destroy, width=110).pack(side="left", padx=8)
+        IconButton(btn_row, text="Export", icon="📤",
+                   fg_color=COLOR_ACCENT, hover_color="#3a75e0",
+                   command=self._save, width=110).pack(side="left", padx=8)
+
+    def _save(self) -> None:
+        self.result = {
+            "teacher_name": self._widgets["_teacher"].get().strip(),
+            "expert_name":  self._widgets["_expert"].get().strip(),
         }
         self.destroy()
 
@@ -306,10 +380,17 @@ class StudentTable(ctk.CTkFrame):
         self._tree.delete(*self._tree.get_children())
         for i, s in enumerate(students):
             tag = "odd" if i % 2 else "even"
-            self._tree.insert("", "end",
-                              iid=str(s["student_id"]),
-                              values=[s.get(c[0], "") for c in self.COLS],
-                              tags=(tag,))
+            values = []
+            for cid, _, _ in self.COLS:
+                v = s.get(cid, "")
+                if cid == "semester":
+                    try:
+                        v = me.sem_display_label(int(v))
+                    except (ValueError, TypeError):
+                        pass
+                values.append(v)
+            self._tree.insert("", "end", iid=str(s["student_id"]),
+                              values=values, tags=(tag,))
 
     def _selection_changed(self, _event=None) -> None:
         if self._on_select:
@@ -383,9 +464,15 @@ class DashboardPanel(ctk.CTkFrame):
             self._stat_cards["students"].configure(text=str(db.get_student_count()))
             templates = te.list_templates()
             self._stat_cards["templates"].configure(text=str(len(templates)))
-            outputs = [f for f in os.listdir(OUTPUT_DIR)
-                       if f.lower().endswith(".docx")] if os.path.isdir(OUTPUT_DIR) else []
-            self._stat_cards["generated"].configure(text=str(len(outputs)))
+            count = 0
+            for sub in (OUTPUT_STUDENTS_DIR, OUTPUT_MARKS_DIR,
+                        OUTPUT_DOCUMENTS_DIR, OUTPUT_EXAM_DIR):
+                if os.path.isdir(sub):
+                    count += sum(
+                        1 for f in os.listdir(sub)
+                        if f.lower().endswith((".docx", ".xlsx"))
+                    )
+            self._stat_cards["generated"].configure(text=str(count))
             self._stat_cards["output"].configure(text=OUTPUT_DIR.split(os.sep)[-1])
         except Exception:
             pass
@@ -397,103 +484,203 @@ class StudentsPanel(ctk.CTkFrame):
         self._app = app
         self._current_students: List[Dict] = []
         self._active_filter: Dict = {}
+        self._sem_display_to_db: Dict[str, str] = {}
         self._build()
 
+    # ── ghost/outlined button helper ──────────────────────────────────────
+    @staticmethod
+    def _ghost_btn(parent, text, color, cmd, width=88, height=32):
+        return ctk.CTkButton(
+            parent, text=text,
+            font=FONT_BODY, width=width, height=height,
+            fg_color="transparent", text_color=color,
+            hover_color=COLOR_HOVER,
+            border_width=1, border_color=color,
+            corner_radius=8, command=cmd,
+        )
+
     def _build(self) -> None:
-        # ── Top bar ──
-        top = ctk.CTkFrame(self, fg_color="transparent")
-        top.pack(fill="x", pady=(0, 10))
-        SectionTitle(top, "Student Management").pack(side="left")
+        # ─── Header ───────────────────────────────────────────────────────
+        hdr = ctk.CTkFrame(self, fg_color="transparent")
+        hdr.pack(fill="x", pady=(0, 8))
+        SectionTitle(hdr, "Student Management").pack(side="left")
 
-        btn_area = ctk.CTkFrame(top, fg_color="transparent")
-        btn_area.pack(side="right")
-        for text, icon, color, cmd in [
-            ("Add",               "➕", COLOR_ACCENT2, self._add),
-            ("Edit",              "✏️",  COLOR_ACCENT,  self._edit),
-            ("Delete",            "🗑️",  COLOR_DANGER,  self._delete),
-            ("Refresh",           "🔄", COLOR_SUBTEXT, self.refresh),
-            ("Download Template", "⬇️",  COLOR_ACCENT,  self._export_template),
-            ("Import Data",       "📥", COLOR_ACCENT2, self._import_data),
+        # Count badge (pill)
+        badge = ctk.CTkFrame(hdr, fg_color=COLOR_ACCENT, corner_radius=14)
+        badge.pack(side="right")
+        self._count_label = ctk.CTkLabel(
+            badge, text="  0 students  ",
+            font=("Segoe UI", 10, "bold"), text_color="white",
+        )
+        self._count_label.pack(padx=4, pady=3)
+
+        # ─── Toolbar card ─────────────────────────────────────────────────
+        tb = CardFrame(self)
+        tb.pack(fill="x", pady=(0, 8))
+
+        # Row 1 — record operations  (Add / Edit / Delete / Refresh)
+        row1 = ctk.CTkFrame(tb, fg_color="transparent")
+        row1.pack(fill="x", padx=14, pady=(10, 4))
+
+        ctk.CTkLabel(row1, text="Records", font=FONT_SMALL,
+                     text_color=COLOR_SUBTEXT).pack(side="left", padx=(0, 8))
+
+        for text, color, cmd in [
+            ("+ Add",     COLOR_ACCENT2, self._add),
+            ("✎ Edit",    COLOR_ACCENT,  self._edit),
+            ("✕ Delete",  COLOR_DANGER,  self._delete),
+            ("↺ Refresh", COLOR_SUBTEXT, self.refresh),
         ]:
-            IconButton(btn_area, text=text, icon=icon,
-                       fg_color=color, hover_color=color,
-                       width=140, command=cmd).pack(side="left", padx=4)
+            self._ghost_btn(row1, text, color, cmd, width=90).pack(side="left", padx=3)
 
-        # ── Search / Filter row ──
-        sf = CardFrame(self)
-        sf.pack(fill="x", pady=(0, 10))
-        row = ctk.CTkFrame(sf, fg_color="transparent")
-        row.pack(fill="x", padx=12, pady=10)
+        # Row 2 — data operations  (Export / Template / Import)
+        row2 = ctk.CTkFrame(tb, fg_color="transparent")
+        row2.pack(fill="x", padx=14, pady=(0, 10))
 
+        ctk.CTkLabel(row2, text="Data", font=FONT_SMALL,
+                     text_color=COLOR_SUBTEXT).pack(side="left", padx=(0, 8))
+
+        for text, color, cmd, w in [
+            ("↑ Export Filtered",   COLOR_ACCENT2, self._export_filtered,  140),
+            ("↓ Download Template", COLOR_ACCENT,  self._export_template,  160),
+            ("↥ Import Data",       COLOR_ACCENT2, self._import_data,      120),
+        ]:
+            self._ghost_btn(row2, text, color, cmd, width=w).pack(side="left", padx=3)
+
+        # ─── Filter card ──────────────────────────────────────────────────
+        fc = CardFrame(self)
+        fc.pack(fill="x", pady=(0, 8))
+        fc_row = ctk.CTkFrame(fc, fg_color="transparent")
+        fc_row.pack(fill="x", padx=14, pady=10)
+
+        # Search — grows to fill remaining width
         self._search_var = ctk.StringVar()
-        se = ctk.CTkEntry(row, textvariable=self._search_var,
-                          placeholder_text="🔍  Search by name, ID, email…",
-                          width=280, font=FONT_BODY,
-                          fg_color=COLOR_ENTRY_BG, border_color=COLOR_BORDER)
-        se.pack(side="left", padx=(0, 12))
+        s_wrap = ctk.CTkFrame(fc_row, fg_color="transparent")
+        s_wrap.pack(side="left", fill="x", expand=True, padx=(0, 14))
+        ctk.CTkLabel(s_wrap, text="Search", font=FONT_SMALL,
+                     text_color=COLOR_SUBTEXT).pack(anchor="w", padx=2)
+        ctk.CTkEntry(
+            s_wrap, textvariable=self._search_var,
+            placeholder_text="Name, ID, email, program, batch…",
+            height=32, font=FONT_BODY,
+            fg_color=COLOR_ENTRY_BG, border_color=COLOR_BORDER,
+        ).pack(fill="x")
         self._search_var.trace_add("write", lambda *_: self._do_search())
 
-        for label, attr in [("Faculty", "_f_fac"), ("Program", "_f_prog"),
-                            ("Semester", "_f_sem"), ("Batch", "_f_bat")]:
+        # Dropdowns — label stacked above each combo
+        for label, attr, w in [
+            ("Faculty",  "_f_fac",   118),
+            ("Program",  "_f_prog",  118),
+            ("Semester", "_f_sem",   104),
+            ("Batch",    "_f_bat",    88),
+        ]:
             var = ctk.StringVar(value="All")
             setattr(self, attr + "_var", var)
-            cb = ctk.CTkComboBox(row, variable=var, values=["All"],
-                                 width=130, font=FONT_BODY,
-                                 fg_color=COLOR_ENTRY_BG,
-                                 button_color=COLOR_ACCENT,
-                                 dropdown_fg_color=COLOR_CARD,
-                                 command=lambda *_: self._do_filter())
+            wrap = ctk.CTkFrame(fc_row, fg_color="transparent")
+            wrap.pack(side="left", padx=(0, 8))
+            ctk.CTkLabel(wrap, text=label, font=FONT_SMALL,
+                         text_color=COLOR_SUBTEXT).pack(anchor="w", padx=2)
+            cb = ctk.CTkComboBox(
+                wrap, variable=var, values=["All"],
+                width=w, height=32, font=FONT_BODY,
+                fg_color=COLOR_ENTRY_BG, button_color=COLOR_ACCENT,
+                dropdown_fg_color=COLOR_CARD,
+                command=lambda *_: self._do_filter(),
+            )
+            cb.pack()
             setattr(self, attr, cb)
-            ctk.CTkLabel(row, text=label, font=FONT_SMALL,
-                         text_color=COLOR_SUBTEXT).pack(side="left")
-            cb.pack(side="left", padx=(2, 10))
 
-        IconButton(row, text="Clear", icon="✕",
-                   fg_color=COLOR_CARD, hover_color=COLOR_HOVER,
-                   width=80, command=self._clear_filters).pack(side="left")
+        # Clear button — aligned with the combos
+        clr_wrap = ctk.CTkFrame(fc_row, fg_color="transparent")
+        clr_wrap.pack(side="left", padx=(2, 0))
+        ctk.CTkFrame(clr_wrap, height=15, fg_color="transparent").pack()  # spacer matches label height
+        ctk.CTkButton(
+            clr_wrap, text="✕  Clear",
+            font=FONT_SMALL, width=74, height=32,
+            fg_color="transparent", text_color=COLOR_SUBTEXT,
+            hover_color=COLOR_HOVER,
+            border_width=1, border_color=COLOR_BORDER,
+            corner_radius=8, command=self._clear_filters,
+        ).pack()
 
-        # ── Table ──
+        # ─── Table ────────────────────────────────────────────────────────
         self._table = StudentTable(self, on_select=self._on_select)
         self._table.pack(fill="both", expand=True)
 
-        # ── Status bar ──
-        self._status = ctk.CTkLabel(self, text="", font=FONT_SMALL,
-                                    text_color=COLOR_SUBTEXT, anchor="w")
-        self._status.pack(anchor="w", padx=4, pady=4)
+        # ─── Status bar ───────────────────────────────────────────────────
+        sb = ctk.CTkFrame(self, fg_color=COLOR_CARD, corner_radius=8)
+        sb.pack(fill="x", pady=(6, 0))
+        sb_inner = ctk.CTkFrame(sb, fg_color="transparent")
+        sb_inner.pack(fill="x", padx=14, pady=5)
+        self._status = ctk.CTkLabel(
+            sb_inner, text="", font=FONT_SMALL,
+            text_color=COLOR_SUBTEXT, anchor="w",
+        )
+        self._status.pack(side="left")
+        self._sel_label = ctk.CTkLabel(
+            sb_inner, text="", font=FONT_SMALL,
+            text_color=COLOR_ACCENT, anchor="e",
+        )
+        self._sel_label.pack(side="right")
+
+    def _update_counts(self, total: int, total_all: int = -1) -> None:
+        badge_text = f"  {total} students  " if total_all < 0 or total == total_all \
+            else f"  {total} / {total_all} students  "
+        self._count_label.configure(text=badge_text)
+        detail = f"{total} student(s)" if total_all < 0 or total == total_all \
+            else f"Showing {total} of {total_all} student(s)"
+        self._status.configure(text=detail)
+        self._sel_label.configure(text="")
 
     def refresh(self) -> None:
         students = sm.get_all()
         self._current_students = students
         self._table.load(students)
-        self._status.configure(text=f"{len(students)} student(s)")
+        self._update_counts(len(students))
         self._refresh_filter_options()
 
     def _refresh_filter_options(self) -> None:
-        for col, attr in [("faculty", "_f_fac"), ("program", "_f_prog"),
-                          ("semester", "_f_sem"), ("batch", "_f_bat")]:
+        for col, attr in [("faculty", "_f_fac"), ("program", "_f_prog"), ("batch", "_f_bat")]:
             vals = ["All"] + sm.distinct_values(col)
-            cb = getattr(self, attr)
-            cb.configure(values=vals)
+            getattr(self, attr).configure(values=vals)
+        # Semester: show display labels, keep reverse map for DB query
+        self._sem_display_to_db = {}
+        sem_labels = ["All"]
+        for s in sm.distinct_values("semester"):
+            try:
+                lbl = me.sem_display_label(int(s))
+            except (ValueError, TypeError):
+                lbl = s
+            sem_labels.append(lbl)
+            self._sem_display_to_db[lbl] = s
+        self._f_sem.configure(values=sem_labels)
+
+    def _apply_current_filters(self) -> None:
+        q    = self._search_var.get().strip()
+        fac  = self._f_fac_var.get()  if self._f_fac_var.get()  != "All" else ""
+        prog = self._f_prog_var.get() if self._f_prog_var.get() != "All" else ""
+        bat  = self._f_bat_var.get()  if self._f_bat_var.get()  != "All" else ""
+        sem_disp = self._f_sem_var.get()
+        if sem_disp in ("All", ""):
+            sem = ""
+        else:
+            # Translate display label → canonical DB value.
+            # If typed manually (not picked from dropdown), try to normalise via
+            # database.normalize_semester so "Yr 2 – Sem 3" still fails gracefully.
+            sem = self._sem_display_to_db.get(sem_disp)
+            if sem is None:
+                sem = db.normalize_semester(sem_disp)
+        students = sm.search_and_filter(q, fac, prog, sem, bat)
+        self._current_students = students
+        self._table.load(students)
+        total_all = sm.total_count()
+        self._update_counts(len(students), total_all)
 
     def _do_search(self) -> None:
-        q = self._search_var.get().strip()
-        if q:
-            students = sm.search(q)
-        else:
-            students = sm.get_all()
-        self._current_students = students
-        self._table.load(students)
-        self._status.configure(text=f"{len(students)} student(s)")
+        self._apply_current_filters()
 
     def _do_filter(self) -> None:
-        fac  = self._f_fac_var.get() if self._f_fac_var.get() != "All" else ""
-        prog = self._f_prog_var.get() if self._f_prog_var.get() != "All" else ""
-        sem  = self._f_sem_var.get() if self._f_sem_var.get() != "All" else ""
-        bat  = self._f_bat_var.get() if self._f_bat_var.get() != "All" else ""
-        students = sm.filter_by(fac, prog, sem, bat)
-        self._current_students = students
-        self._table.load(students)
-        self._status.configure(text=f"{len(students)} student(s)")
+        self._apply_current_filters()
 
     def _clear_filters(self) -> None:
         self._search_var.set("")
@@ -502,7 +689,9 @@ class StudentsPanel(ctk.CTkFrame):
         self.refresh()
 
     def _on_select(self, ids: List[str]) -> None:
-        pass  # used by generate panel
+        self._sel_label.configure(
+            text=f"{len(ids)} selected" if ids else ""
+        )
 
     def _add(self) -> None:
         dlg = StudentFormDialog(self, title="Add Student")
@@ -552,6 +741,29 @@ class StudentsPanel(ctk.CTkFrame):
         return [s for s in self._current_students
                 if str(s["student_id"]) in ids]
 
+    def _export_filtered(self) -> None:
+        if not self._current_students:
+            self._app.notify("No students to export. Apply a filter or refresh first.", "warning")
+            return
+        sem = self._f_sem_var.get()
+        if sem and sem != "All":
+            safe = sem.strip().replace(" ", "_").replace("/", "-").replace("\\", "-")
+            initial_name = f"students_{safe}.xlsx"
+        else:
+            initial_name = "students_filtered.xlsx"
+        path = filedialog.asksaveasfilename(
+            title="Export Filtered Students",
+            defaultextension=".xlsx",
+            filetypes=[("Excel files", "*.xlsx")],
+            initialfile=initial_name,
+        )
+        if not path:
+            return
+        ok, msg = ei.export_students_excel(path, students=self._current_students)
+        self._app.notify(msg, "success" if ok else "error")
+        if ok:
+            open_file(path)
+
     def _export_template(self) -> None:
         path = filedialog.asksaveasfilename(
             title="Save Student Template",
@@ -580,11 +792,183 @@ class StudentsPanel(ctk.CTkFrame):
             self._app._panels["dashboard"].refresh()
 
 
+# ─────────────────────── Internal Exam Details Dialog ──────────────────────
+
+class InternalExamDetailsDialog(ctk.CTkToplevel):
+    """Collect exam-specific details before generating Internal Exam sheet."""
+
+    def __init__(self, master, subject_name: str = "", semester: str = ""):
+        super().__init__(master)
+        self.title("Internal Exam Details")
+        self.geometry("440x340")
+        self.resizable(False, False)
+        self.grab_set()
+        self.result: Optional[Dict] = None
+        self.configure(fg_color=COLOR_BG)
+
+        ctk.CTkLabel(self, text="Exam Sheet Details", font=FONT_HEADING,
+                     text_color=COLOR_TEXT).pack(pady=(18, 6))
+        if subject_name:
+            ctk.CTkLabel(self, text=f"Subject: {subject_name}", font=FONT_SMALL,
+                         text_color=COLOR_SUBTEXT).pack()
+        Separator(self).pack(fill="x", padx=20, pady=(8, 0))
+
+        form = CardFrame(self)
+        form.pack(fill="both", expand=True, padx=20, pady=10)
+        form.grid_columnconfigure(1, weight=1)
+
+        ctk.CTkLabel(form, text="Exam Type", font=FONT_BODY,
+                     text_color=COLOR_SUBTEXT, anchor="w").grid(
+            row=0, column=0, padx=(14, 8), pady=6, sticky="w")
+        self._exam_type_var = ctk.StringVar(value="Mid-Term")
+        ctk.CTkComboBox(
+            form, variable=self._exam_type_var,
+            values=["Mid-Term", "Pre-Board", "Final", "Internal"],
+            width=240, font=FONT_BODY, fg_color=COLOR_ENTRY_BG,
+            button_color=COLOR_ACCENT, dropdown_fg_color=COLOR_CARD,
+        ).grid(row=0, column=1, padx=(0, 14), pady=6, sticky="ew")
+
+        for idx, (label, attr, default) in enumerate([
+            ("Date of Exam",  "_date_var",  ""),
+            ("Full Marks",    "_fm_var",    "20"),
+            ("Academic Year", "_year_var",  str(NEPALI_YEAR)),
+        ], start=1):
+            ctk.CTkLabel(form, text=label, font=FONT_BODY,
+                         text_color=COLOR_SUBTEXT, anchor="w").grid(
+                row=idx, column=0, padx=(14, 8), pady=6, sticky="w")
+            var = ctk.StringVar(value=default)
+            setattr(self, attr, var)
+            ctk.CTkEntry(form, textvariable=var, width=240, font=FONT_BODY,
+                         fg_color=COLOR_ENTRY_BG,
+                         border_color=COLOR_BORDER).grid(
+                row=idx, column=1, padx=(0, 14), pady=6, sticky="ew")
+
+        btn_row = ctk.CTkFrame(self, fg_color="transparent")
+        btn_row.pack(pady=10)
+        ctk.CTkButton(btn_row, text="Cancel", width=110, font=FONT_BODY,
+                      fg_color=COLOR_CARD, hover_color=COLOR_HOVER,
+                      corner_radius=8, command=self.destroy).pack(side="left", padx=8)
+        ctk.CTkButton(btn_row, text="Generate", width=130,
+                      font=("Segoe UI", 12, "bold"), corner_radius=8,
+                      fg_color=COLOR_ACCENT, hover_color="#3a75e0",
+                      command=self._save).pack(side="left", padx=8)
+
+    def _save(self) -> None:
+        self.result = {
+            "exam_type":     self._exam_type_var.get(),
+            "exam_date":     self._date_var.get(),
+            "full_marks":    self._fm_var.get(),
+            "academic_year": self._year_var.get(),
+        }
+        self.destroy()
+
+
+# ─────────────────────── Marks Ledger Mapping Dialog ───────────────────────
+
+class MarksLedgerMappingDialog(ctk.CTkToplevel):
+    """Map DB mark columns to Mid-Term and Pre-Board ledger columns."""
+
+    def __init__(self, master, course_code: str = "", subject_name: str = ""):
+        super().__init__(master)
+        self.title("Marks Ledger – Column Mapping")
+        self.geometry("500x440")
+        self.resizable(False, False)
+        self.grab_set()
+        self.result: Optional[Dict] = None
+        self.configure(fg_color=COLOR_BG)
+
+        cfg = me.get_marks_config(course_code) if course_code else me._DEFAULT_MARKS
+
+        ctk.CTkLabel(self, text="Marks Column Mapping", font=FONT_HEADING,
+                     text_color=COLOR_TEXT).pack(pady=(18, 4))
+        ctk.CTkLabel(self, text=f"Subject: {subject_name}", font=FONT_SMALL,
+                     text_color=COLOR_SUBTEXT).pack()
+        Separator(self).pack(fill="x", padx=20, pady=(8, 0))
+
+        form = CardFrame(self)
+        form.pack(fill="both", expand=True, padx=20, pady=(0, 10))
+        form.grid_columnconfigure(1, weight=1)
+
+        marks_labels = [
+            f"Assignment (max {cfg['assignment']})",
+            f"Attendance (max {cfg['attendance']})",
+            f"Examination (max {cfg['examination']})",
+            f"Total (max {cfg['total']})",
+        ]
+        self._key_map: Dict[str, str] = {
+            marks_labels[0]: "assignment",
+            marks_labels[1]: "attendance",
+            marks_labels[2]: "examination",
+            marks_labels[3]: "total",
+        }
+        blank = "— Leave blank —"
+
+        rows_def = [
+            ("Mid-Term · Full Marks",     "_mt_fm",  "entry", str(cfg["total"])),
+            ("Mid-Term · Pass Marks",     "_mt_pm",  "entry", ""),
+            ("Mid-Term · Obtained Marks", "_mt_key", "combo", marks_labels[3]),
+            ("Pre-Board · Full Marks",    "_pb_fm",  "entry", str(cfg["total"])),
+            ("Pre-Board · Pass Marks",    "_pb_pm",  "entry", ""),
+            ("Pre-Board · Obtained Marks","_pb_key", "combo", blank),
+        ]
+        self._blank_opt = blank
+
+        for i, (label, attr, wtype, default) in enumerate(rows_def):
+            ctk.CTkLabel(form, text=label, font=FONT_BODY,
+                         text_color=COLOR_SUBTEXT, anchor="w").grid(
+                row=i, column=0, padx=(14, 8), pady=5, sticky="w")
+            var = ctk.StringVar(value=default)
+            setattr(self, attr, var)
+            if wtype == "combo":
+                vals = ([blank] + marks_labels if "Pre-Board" in label
+                        else marks_labels)
+                ctk.CTkComboBox(
+                    form, variable=var, values=vals, width=240, font=FONT_BODY,
+                    fg_color=COLOR_ENTRY_BG, button_color=COLOR_ACCENT,
+                    dropdown_fg_color=COLOR_CARD,
+                ).grid(row=i, column=1, padx=(0, 14), pady=5, sticky="ew")
+            else:
+                ctk.CTkEntry(form, textvariable=var, width=240, font=FONT_BODY,
+                             fg_color=COLOR_ENTRY_BG,
+                             border_color=COLOR_BORDER).grid(
+                    row=i, column=1, padx=(0, 14), pady=5, sticky="ew")
+
+        btn_row = ctk.CTkFrame(self, fg_color="transparent")
+        btn_row.pack(pady=10)
+        ctk.CTkButton(btn_row, text="Cancel", width=110, font=FONT_BODY,
+                      fg_color=COLOR_CARD, hover_color=COLOR_HOVER,
+                      corner_radius=8, command=self.destroy).pack(side="left", padx=8)
+        ctk.CTkButton(btn_row, text="Generate", width=140,
+                      font=("Segoe UI", 12, "bold"), corner_radius=8,
+                      fg_color=COLOR_ACCENT, hover_color="#3a75e0",
+                      command=self._save).pack(side="left", padx=8)
+
+    def _save(self) -> None:
+        mt_raw = self._mt_key.get()
+        pb_raw = self._pb_key.get()
+        self.result = {
+            "midterm_key":   self._key_map.get(mt_raw, "total"),
+            "midterm_fm":    self._mt_fm.get(),
+            "midterm_pm":    self._mt_pm.get(),
+            "preboard_key":  "" if pb_raw == self._blank_opt
+                             else self._key_map.get(pb_raw, ""),
+            "preboard_fm":   self._pb_fm.get(),
+            "preboard_pm":   self._pb_pm.get(),
+        }
+        self.destroy()
+
+
+# ──────────────────────────── Generate Panel ───────────────────────────────
+
 class GeneratePanel(ctk.CTkFrame):
-    def __init__(self, master, app, students_panel, **kw):
+    def __init__(self, master, app, students_panel=None, **kw):
         super().__init__(master, fg_color="transparent", **kw)
         self._app = app
-        self._students_panel = students_panel
+        self._selected_template: str = ""
+        self._sem_num_map: Dict[str, int] = {}
+        self._subj_map: Dict[str, Dict] = {}
+        self._config_widgets: Dict[str, Any] = {}
+        self._tpl_buttons: Dict[str, ctk.CTkButton] = {}
         self._build()
 
     def _build(self) -> None:
@@ -592,171 +976,462 @@ class GeneratePanel(ctk.CTkFrame):
 
         content = ctk.CTkFrame(self, fg_color="transparent")
         content.pack(fill="both", expand=True)
-        content.grid_columnconfigure(0, weight=3)
-        content.grid_columnconfigure(1, weight=2)
+        content.grid_columnconfigure(0, minsize=230, weight=0)
+        content.grid_columnconfigure(1, weight=1)
         content.grid_rowconfigure(0, weight=1)
 
-        # ── Left: student selector ──
-        left = CardFrame(content)
-        left.grid(row=0, column=0, padx=(0, 8), sticky="nsew")
-        left.grid_rowconfigure(1, weight=1)
-        left.grid_columnconfigure(0, weight=1)
+        # ── Left: Template list ──────────────────────────────────────────
+        left_card = CardFrame(content)
+        left_card.grid(row=0, column=0, padx=(0, 10), sticky="nsew")
+        left_card.grid_rowconfigure(1, weight=1)
+        left_card.grid_columnconfigure(0, weight=1)
 
-        hdr = ctk.CTkFrame(left, fg_color="transparent")
-        hdr.grid(row=0, column=0, sticky="ew", padx=12, pady=10)
-        ctk.CTkLabel(hdr, text="Select Students", font=FONT_SUBHEAD,
-                     text_color=COLOR_TEXT).pack(side="left")
-        IconButton(hdr, text="All", icon="☑",
-                   fg_color=COLOR_CARD, hover_color=COLOR_HOVER,
-                   width=80,
-                   command=lambda: self._students_panel._table.select_all()
-                   ).pack(side="right", padx=(4, 0))
-        IconButton(hdr, text="None", icon="☐",
-                   fg_color=COLOR_CARD, hover_color=COLOR_HOVER,
-                   width=80,
-                   command=lambda: self._students_panel._table.deselect_all()
-                   ).pack(side="right")
-
-        self._gen_table = StudentTable(left)
-        self._gen_table.grid(row=1, column=0, sticky="nsew", padx=8, pady=(0, 8))
-
-        # ── Right: template & options ──
-        right = ctk.CTkFrame(content, fg_color="transparent")
-        right.grid(row=0, column=1, sticky="nsew")
-        right.grid_rowconfigure(2, weight=1)
-
-        tpl_card = CardFrame(right)
-        tpl_card.pack(fill="x", pady=(0, 10))
-        ctk.CTkLabel(tpl_card, text="Template", font=FONT_SUBHEAD,
-                     text_color=COLOR_TEXT).pack(anchor="w", padx=14, pady=(12, 4))
-
-        self._tpl_var = ctk.StringVar()
-        self._tpl_combo = ctk.CTkComboBox(
-            tpl_card, variable=self._tpl_var, values=["No templates found"],
-            width=300, font=FONT_BODY,
-            fg_color=COLOR_ENTRY_BG, button_color=COLOR_ACCENT,
-            dropdown_fg_color=COLOR_CARD,
-            command=self._on_template_change,
+        ctk.CTkLabel(left_card, text="Templates", font=FONT_SUBHEAD,
+                     text_color=COLOR_TEXT).grid(row=0, column=0,
+                                                  padx=14, pady=(12, 4), sticky="w")
+        self._tpl_list = ctk.CTkScrollableFrame(
+            left_card, fg_color="transparent",
+            scrollbar_button_color=COLOR_BORDER,
+            scrollbar_button_hover_color=COLOR_HOVER,
         )
-        self._tpl_combo.pack(padx=14, pady=(0, 8))
-        IconButton(tpl_card, text="Refresh Templates", icon="🔄",
-                   fg_color=COLOR_CARD, hover_color=COLOR_HOVER,
-                   width=200, command=self._refresh_templates
-                   ).pack(padx=14, pady=(0, 12))
+        self._tpl_list.grid(row=1, column=0, sticky="nsew", padx=6, pady=(0, 8))
 
-        # Placeholders preview
-        ph_card = CardFrame(right)
-        ph_card.pack(fill="x", pady=(0, 10))
-        ctk.CTkLabel(ph_card, text="Template Placeholders", font=FONT_SUBHEAD,
-                     text_color=COLOR_TEXT).pack(anchor="w", padx=14, pady=(12, 4))
-        self._ph_box = ctk.CTkTextbox(ph_card, height=110, font=FONT_MONO,
-                                      fg_color=COLOR_ENTRY_BG,
-                                      text_color=COLOR_ACCENT2,
-                                      state="disabled")
-        self._ph_box.pack(fill="x", padx=14, pady=(0, 12))
+        # ── Right: Config card ──────────────────────────────────────────
+        self._right_card = CardFrame(content)
+        self._right_card.grid(row=0, column=1, sticky="nsew")
+        self._right_card.grid_rowconfigure(2, weight=1)
+        self._right_card.grid_columnconfigure(0, weight=1)
 
-        # Progress & generate
-        ctrl_card = CardFrame(right)
-        ctrl_card.pack(fill="x")
-        self._progress = ctk.CTkProgressBar(ctrl_card, width=300,
-                                            progress_color=COLOR_ACCENT2)
-        self._progress.pack(padx=14, pady=(14, 6))
-        self._progress.set(0)
-        self._prog_label = ctk.CTkLabel(ctrl_card, text="", font=FONT_SMALL,
-                                        text_color=COLOR_SUBTEXT)
-        self._prog_label.pack(pady=(0, 8))
+        hdr_row = ctk.CTkFrame(self._right_card, fg_color="transparent")
+        hdr_row.grid(row=0, column=0, sticky="ew", padx=16, pady=(14, 0))
+        self._tpl_name_lbl = ctk.CTkLabel(
+            hdr_row, text="Select a template →", font=FONT_SUBHEAD,
+            text_color=COLOR_TEXT, anchor="w")
+        self._tpl_name_lbl.pack(side="left")
+        self._type_badge_lbl = ctk.CTkLabel(
+            hdr_row, text="", font=FONT_SMALL,
+            text_color=COLOR_SUBTEXT, anchor="e")
+        self._type_badge_lbl.pack(side="right")
 
-        btn_row = ctk.CTkFrame(ctrl_card, fg_color="transparent")
-        btn_row.pack(pady=(0, 14))
-        self._gen_btn = IconButton(
-            btn_row, text="Generate Document(s)", icon="🚀",
+        Separator(self._right_card).grid(row=1, column=0, sticky="ew",
+                                          padx=16, pady=(8, 0))
+
+        self._config_scroll = ctk.CTkScrollableFrame(
+            self._right_card, fg_color="transparent",
+            scrollbar_button_color=COLOR_BORDER,
+            scrollbar_button_hover_color=COLOR_HOVER,
+        )
+        self._config_scroll.grid(row=2, column=0, sticky="nsew", padx=4, pady=4)
+        self._config_scroll.grid_columnconfigure(0, weight=1)
+        self._config_scroll.grid_columnconfigure(1, weight=1)
+
+        footer = ctk.CTkFrame(self._right_card, fg_color=COLOR_ENTRY_BG,
+                               corner_radius=8)
+        footer.grid(row=3, column=0, sticky="ew", padx=12, pady=(4, 12))
+
+        self._preview_lbl = ctk.CTkLabel(
+            footer, text="", font=FONT_SMALL,
+            text_color=COLOR_SUBTEXT, anchor="w")
+        self._preview_lbl.pack(anchor="w", padx=14, pady=(10, 4))
+
+        btn_row = ctk.CTkFrame(footer, fg_color="transparent")
+        btn_row.pack(anchor="w", padx=8, pady=(0, 10))
+
+        self._gen_btn = ctk.CTkButton(
+            btn_row, text="Generate Document",
+            font=("Segoe UI", 13, "bold"), width=210, height=42,
             fg_color=COLOR_ACCENT, hover_color="#3a75e0",
-            font=("Segoe UI", 13, "bold"), width=240, height=46,
-            command=self._generate,
+            corner_radius=10, command=self._do_generate,
         )
-        self._gen_btn.pack(side="left", padx=8)
-        IconButton(btn_row, text="Open Output", icon="📂",
-                   fg_color=COLOR_CARD, hover_color=COLOR_HOVER,
-                   width=130, height=46,
-                   command=lambda: open_folder(OUTPUT_DIR)
-                   ).pack(side="left")
+        self._gen_btn.pack(side="left", padx=6)
+        ctk.CTkButton(
+            btn_row, text="Open Output Folder",
+            font=FONT_BODY, width=160, height=42,
+            fg_color=COLOR_CARD, hover_color=COLOR_HOVER,
+            corner_radius=10, command=lambda: open_folder(OUTPUT_DOCUMENTS_DIR),
+        ).pack(side="left", padx=4)
 
         self._refresh_templates()
 
-    def _refresh_templates(self) -> None:
-        templates = te.list_templates()
-        if templates:
-            self._tpl_combo.configure(values=templates)
-            self._tpl_var.set(templates[0])
-            self._on_template_change(templates[0])
-        else:
-            self._tpl_combo.configure(values=["No templates found"])
-            self._tpl_var.set("No templates found")
-            self._show_placeholders([])
+    # ── Template list ────────────────────────────────────────────────────
 
-    def _on_template_change(self, value: str = "") -> None:
-        name = value or self._tpl_var.get()
-        if name and name != "No templates found":
-            placeholders = te.get_template_placeholders(name)
-            self._show_placeholders(placeholders)
-
-    def _show_placeholders(self, placeholders: List[str]) -> None:
-        self._ph_box.configure(state="normal")
-        self._ph_box.delete("1.0", "end")
-        if placeholders:
-            self._ph_box.insert("end", "  ".join(f"{{{{{p}}}}}" for p in placeholders))
-        else:
-            self._ph_box.insert("end", "No placeholders detected.")
-        self._ph_box.configure(state="disabled")
+    def refresh(self) -> None:
+        self._refresh_templates()
 
     def refresh_students(self) -> None:
-        students = sm.get_all()
-        self._gen_table.load(students)
+        self.refresh()
 
-    def _generate(self) -> None:
-        template = self._tpl_var.get()
-        if not template or template == "No templates found":
-            self._app.notify("Please select a valid template.", "warning")
+    def _refresh_templates(self) -> None:
+        for w in self._tpl_list.winfo_children():
+            w.destroy()
+        self._tpl_buttons.clear()
+
+        available = ge.list_available_templates()
+        if not available:
+            ctk.CTkLabel(self._tpl_list, text="No templates found",
+                         font=FONT_SMALL, text_color=COLOR_SUBTEXT).pack(pady=20)
             return
 
-        selected = self._students_panel.get_selected_students()
-        if not selected:
-            # fall back to all students shown in gen panel
-            selected = sm.get_all()
-        if not selected:
-            self._app.notify("No students found to generate documents for.", "warning")
-            return
+        TYPE_COLORS = {
+            "class_basic":    COLOR_ACCENT2,
+            "class_marks":    COLOR_WARNING,
+            "single_subject": COLOR_ACCENT,
+            "coverpage":      "#b48ead",
+        }
 
-        self._gen_btn.configure(state="disabled", text="Generating…")
-        self._progress.set(0)
+        for name in available:
+            info    = ge.get_template_info(name)
+            display = info.get("display", name)
+            ttype   = info.get("type", "")
+            dot_col = TYPE_COLORS.get(ttype, COLOR_SUBTEXT)
 
-        def _worker():
-            results = te.generate_bulk(
-                template, selected,
-                progress_callback=self._on_progress,
+            row = ctk.CTkFrame(self._tpl_list, fg_color="transparent")
+            row.pack(fill="x", pady=2)
+
+            btn = ctk.CTkButton(
+                row, text=f"  {display}",
+                font=FONT_BODY, height=36, anchor="w",
+                fg_color="transparent", hover_color=COLOR_HOVER,
+                text_color=COLOR_TEXT, corner_radius=8,
+                command=lambda n=name: self._on_template_select(n),
             )
-            self.after(0, self._on_complete, results)
+            btn.pack(side="left", fill="x", expand=True, padx=(4, 2))
 
-        threading.Thread(target=_worker, daemon=True).start()
+            ctk.CTkLabel(row, text="●", font=FONT_SMALL,
+                         text_color=dot_col, width=20,
+                         ).pack(side="right", padx=(0, 8))
 
-    def _on_progress(self, done: int, total: int) -> None:
-        self.after(0, lambda: (
-            self._progress.set(done / total),
-            self._prog_label.configure(text=f"{done} / {total}"),
-        ))
+            self._tpl_buttons[name] = btn
 
-    def _on_complete(self, results: list) -> None:
-        ok  = sum(1 for _, s, _ in results if s)
-        err = len(results) - ok
-        self._gen_btn.configure(state="normal", text="🚀  Generate Document(s)")
-        self._progress.set(1)
-        msg = f"Generated {ok} document(s)"
-        if err:
-            msg += f", {err} failed."
-            self._app.notify(msg, "warning")
+        if available:
+            self._on_template_select(available[0])
+
+    def _on_template_select(self, name: str) -> None:
+        for n, b in self._tpl_buttons.items():
+            b.configure(
+                fg_color=COLOR_ACCENT if n == name else "transparent",
+                text_color="white"    if n == name else COLOR_TEXT,
+            )
+        self._selected_template = name
+        info = ge.get_template_info(name)
+        self._tpl_name_lbl.configure(text=info.get("display", name))
+        self._type_badge_lbl.configure(text=self._type_label(info.get("type", "")))
+        self._build_config_area(info)
+
+    @staticmethod
+    def _type_label(ttype: str) -> str:
+        return {
+            "class_basic":    "Class-level · students only",
+            "class_marks":    "Class-level · includes marks",
+            "single_subject": "Single document · header only",
+            "coverpage":      "Single document · custom text",
+        }.get(ttype, "")
+
+    # ── Config area ──────────────────────────────────────────────────────
+
+    def _build_config_area(self, info: Dict) -> None:
+        for w in self._config_scroll.winfo_children():
+            w.destroy()
+        self._config_widgets.clear()
+        self._subj_map.clear()
+
+        f = self._config_scroll
+        ttype = info.get("type", "")
+        extra = info.get("extra_fields", [])
+        r = 0
+
+        def lbl(text, row, col):
+            ctk.CTkLabel(f, text=text, font=FONT_BODY,
+                         text_color=COLOR_SUBTEXT, anchor="w").grid(
+                row=row, column=col, padx=(14, 6), pady=(8, 2), sticky="w")
+
+        def combo(var, row, col, values, cmd=None, cspan=1, px=(6, 14)):
+            w = ctk.CTkComboBox(
+                f, variable=var, values=values or ["—"], font=FONT_BODY,
+                fg_color=COLOR_ENTRY_BG, button_color=COLOR_ACCENT,
+                dropdown_fg_color=COLOR_CARD, command=cmd,
+            )
+            w.grid(row=row, column=col, padx=px, pady=(0, 8),
+                   sticky="ew", columnspan=cspan)
+            return w
+
+        def entry(var, row, col, cspan=1, px=(6, 14)):
+            e = ctk.CTkEntry(f, textvariable=var, font=FONT_BODY,
+                             fg_color=COLOR_ENTRY_BG, border_color=COLOR_BORDER)
+            e.grid(row=row, column=col, padx=px, pady=(0, 8),
+                   sticky="ew", columnspan=cspan)
+            return e
+
+        if ttype == "coverpage":
+            lbl("Document Title", r, 0); r += 1
+            title_var = ctk.StringVar(value="Students Attendance Register")
+            entry(title_var, r, 0, cspan=2); r += 1
+            self._config_widgets["title_var"] = title_var
+
+            lbl("Year (e.g. 2083)", r, 0)
+            lbl("Semester (optional)", r, 1); r += 1
+            year_var = ctk.StringVar(value=str(NEPALI_YEAR))
+            entry(year_var, r, 0, px=(6, 4))
+            sem_var = ctk.StringVar()
+            sem_combo_w = combo(sem_var, r, 1, [], px=(4, 14)); r += 1
+            self._config_widgets["year_var"] = year_var
+            self._config_widgets["semester_var"] = sem_var
+            self._config_widgets["semester_combo"] = sem_combo_w
+            self._populate_sems()
+
+        elif ttype == "single_subject":
+            lbl("Semester", r, 0)
+            lbl("Subject", r, 1); r += 1
+            sem_var  = ctk.StringVar()
+            subj_var = ctk.StringVar()
+            sem_combo_w  = combo(sem_var,  r, 0, [],
+                                 cmd=lambda v: self._on_sem_change(v),
+                                 px=(6, 4))
+            subj_combo_w = combo(subj_var, r, 1, [], px=(4, 14)); r += 1
+            self._config_widgets.update({
+                "semester_var": sem_var, "semester_combo": sem_combo_w,
+                "subject_var":  subj_var, "subject_combo":  subj_combo_w,
+            })
+            self._populate_sems()
+
+        else:  # class_basic / class_marks
+            lbl("Semester", r, 0)
+            lbl("Batch", r, 1); r += 1
+            sem_var   = ctk.StringVar()
+            batch_var = ctk.StringVar()
+            sem_combo_w   = combo(sem_var,   r, 0, [],
+                                  cmd=lambda v: self._on_sem_change(v),
+                                  px=(6, 4))
+            batch_combo_w = combo(batch_var, r, 1, [],
+                                  cmd=lambda v: self._on_batch_change(v),
+                                  px=(4, 14)); r += 1
+            lbl("Subject", r, 0); r += 1
+            subj_var = ctk.StringVar()
+            subj_combo_w = combo(subj_var, r, 0, [], cspan=2,
+                                 cmd=lambda v: self._update_preview()); r += 1
+            self._config_widgets.update({
+                "semester_var":  sem_var,   "semester_combo":  sem_combo_w,
+                "batch_var":     batch_var, "batch_combo":     batch_combo_w,
+                "subject_var":   subj_var,  "subject_combo":   subj_combo_w,
+            })
+
+            if "faculty_name" in extra:
+                lbl("Faculty Name", r, 0); r += 1
+                fac_var = ctk.StringVar()
+                entry(fac_var, r, 0, cspan=2); r += 1
+                self._config_widgets["faculty_name_var"] = fac_var
+
+            self._populate_sems()   # also triggers _populate_batches(sem_num) via _on_sem_change
+
+        self._update_preview()
+
+    # ── Dropdown population ──────────────────────────────────────────────
+
+    def _populate_sems(self) -> None:
+        try:
+            nums = me.get_semesters()
+        except Exception:
+            nums = []
+        labels = [me.sem_display_label(n) for n in nums]
+        self._sem_num_map = dict(zip(labels, nums))
+        sem_combo = self._config_widgets.get("semester_combo")
+        if sem_combo:
+            sem_combo.configure(values=labels if labels else ["—"])
+        sem_var = self._config_widgets.get("semester_var")
+        if labels and sem_var is not None:
+            sem_var.set(labels[0])
+            self._on_sem_change(labels[0])
+
+    def _populate_batches(self, sem_num: Optional[int] = None) -> None:
+        """Populate batch dropdown. When sem_num is given, shows only qualified batches."""
+        if sem_num is not None:
+            primary = me.expected_batch_for_semester(sem_num)
+            batches = db.get_qualified_batches(sem_num, primary)
         else:
-            self._app.notify(msg + ".", "success")
+            batches = db.get_distinct_values("batch")
+        batch_combo = self._config_widgets.get("batch_combo")
+        if batch_combo:
+            batch_combo.configure(values=batches if batches else ["—"])
+        batch_var = self._config_widgets.get("batch_var")
+        if batches and batch_var is not None:
+            batch_var.set(batches[0])    # newest/most-relevant batch first
+            self._on_batch_change(batches[0])
+
+    def _on_sem_change(self, value: str = "") -> None:
+        sem_val = value or (
+            self._config_widgets["semester_var"].get()
+            if "semester_var" in self._config_widgets else "")
+        sem_num = self._sem_num_map.get(sem_val)
+        # Refresh batch dropdown to show only batches qualified for this semester
+        if sem_num is not None and "batch_combo" in self._config_widgets:
+            self._populate_batches(sem_num)
+        else:
+            batch_var = self._config_widgets.get("batch_var")
+            batch = batch_var.get() if batch_var else ""
+            self._load_subjects(sem_val, batch)
+            self._update_preview()
+
+    def _on_batch_change(self, value: str = "") -> None:
+        sem_var = self._config_widgets.get("semester_var")
+        sem = sem_var.get() if sem_var else ""
+        batch = value or (
+            self._config_widgets["batch_var"].get()
+            if "batch_var" in self._config_widgets else "")
+        self._load_subjects(sem, batch)
+        self._update_preview()
+
+    def _load_subjects(self, sem_label: str, batch: str = "") -> None:
+        subj_combo = self._config_widgets.get("subject_combo")
+        subj_var   = self._config_widgets.get("subject_var")
+        if subj_combo is None or subj_var is None:
+            return
+        sem_num = self._sem_num_map.get(sem_label)
+        if sem_num is None:
+            subj_combo.configure(values=["—"])
+            subj_var.set("—")
+            return
+        table = me.syllabus_for_batch(batch) if batch else "new_syllabus"
+        try:
+            subjects = me.get_subjects(sem_num, table)
+        except Exception:
+            subjects = []
+        self._subj_map = {
+            f"{s['course_code']} – {s['subject_name']}": s for s in subjects
+        }
+        opts = list(self._subj_map.keys())
+        subj_combo.configure(values=opts if opts else ["—"])
+        subj_var.set(opts[0] if opts else "—")
+        self._update_preview()
+
+    def _update_preview(self) -> None:
+        if not self._selected_template:
+            self._preview_lbl.configure(text="")
+            return
+        info  = ge.get_template_info(self._selected_template)
+        ttype = info.get("type", "")
+        cw    = self._config_widgets
+        if ttype in ("class_basic", "class_marks"):
+            sem   = cw.get("semester_var", ctk.StringVar()).get()
+            batch = cw.get("batch_var",    ctk.StringVar()).get()
+            if sem and batch and sem != "—" and batch != "—":
+                try:
+                    n = len(db.filter_students(batch=batch))
+                    self._preview_lbl.configure(
+                        text=f"  {n} student{'s' if n != 1 else ''} "
+                             f"in Batch {batch} · {sem}")
+                except Exception:
+                    self._preview_lbl.configure(text="")
+            else:
+                self._preview_lbl.configure(text="  Select semester and batch")
+        elif ttype == "single_subject":
+            sem = cw.get("semester_var", ctk.StringVar()).get()
+            self._preview_lbl.configure(
+                text=f"  Header-only document — {sem}" if sem and sem != "—" else "")
+        else:
+            self._preview_lbl.configure(text="")
+
+    # ── Generate ──────────────────────────────────────────────────────────
+
+    def _do_generate(self) -> None:
+        name = self._selected_template
+        if not name:
+            self._app.notify("Select a template first.", "warning")
+            return
+        info  = ge.get_template_info(name)
+        ttype = info.get("type", "")
+        cw    = self._config_widgets
+
+        def _get(key: str) -> str:
+            v = cw.get(key)
+            return v.get() if v is not None else ""
+
+        sem        = _get("semester_var")                         # display label
+        sem_num    = self._sem_num_map.get(sem)
+        sem_db     = str(sem_num) if sem_num is not None else sem  # canonical "1"–"8"
+        batch      = _get("batch_var")
+        subj_key   = _get("subject_var")
+        subj_info  = self._subj_map.get(subj_key, {})
+        course_code  = subj_info.get("course_code", "")
+        subject_name = subj_info.get("subject_name", subj_key)
+
+        def _run(fn, *args, **kw):
+            self._gen_btn.configure(state="disabled", text="Generating…")
+            def _worker():
+                try:
+                    path = fn(*args, **kw)
+                    self.after(0, self._on_done, path)
+                except Exception as exc:
+                    logger.exception("generate_engine error: %s", exc)
+                    self.after(0, self._on_err, str(exc))
+            threading.Thread(target=_worker, daemon=True).start()
+
+        if ttype == "coverpage":
+            title = _get("title_var")
+            year  = _get("year_var")
+            if not title or not year:
+                self._app.notify("Enter document title and year.", "warning")
+                return
+            _run(ge.generate_coverpage, title, year, sem_db)
+
+        elif ttype == "single_subject":
+            if not sem or sem == "—" or not subj_key or subj_key == "—":
+                self._app.notify("Select a semester and subject.", "warning")
+                return
+            if "Facuilty" in name or "Faculty" in name:
+                _run(ge.generate_faculty_attendance, subject_name, sem_db)
+            else:
+                _run(ge.generate_teacher_logbook, subject_name, sem_db)
+
+        elif ttype == "class_basic":
+            if not sem or sem == "—" or not batch or batch == "—":
+                self._app.notify("Select semester and batch.", "warning")
+                return
+            if not subj_key or subj_key == "—":
+                self._app.notify("Select a subject.", "warning")
+                return
+            if "Attendance" in name:
+                fac = _get("faculty_name_var")
+                _run(ge.generate_attendance, sem_db, batch, subject_name, fac)
+            else:
+                _run(ge.generate_assignment, sem_db, batch, subject_name)
+
+        elif ttype == "class_marks":
+            if not sem or sem == "—" or not batch or batch == "—":
+                self._app.notify("Select semester and batch.", "warning")
+                return
+            if not course_code:
+                self._app.notify("Select a valid subject.", "warning")
+                return
+            if "Internal_exam" in name or "Internal" in name:
+                dlg = InternalExamDetailsDialog(self._app, subject_name, sem)
+                self._app.wait_window(dlg)
+                if dlg.result is None:
+                    return
+                d = dlg.result
+                _run(ge.generate_internal_exam,
+                     sem_db, batch, course_code, subject_name,
+                     d["exam_type"], d["exam_date"],
+                     d["full_marks"], d["academic_year"])
+            else:  # Marks Ledger
+                dlg = MarksLedgerMappingDialog(self._app, course_code, subject_name)
+                self._app.wait_window(dlg)
+                if dlg.result is None:
+                    return
+                d = dlg.result
+                _run(ge.generate_marks_ledger,
+                     sem_db, batch, course_code, subject_name,
+                     d["midterm_key"], d["midterm_fm"], d["midterm_pm"],
+                     d["preboard_key"], d["preboard_fm"], d["preboard_pm"])
+
+    def _on_done(self, path: str) -> None:
+        self._gen_btn.configure(state="normal", text="Generate Document")
+        self._app.notify(f"Saved: {os.path.basename(path)}", "success")
         self._app.dashboard.refresh()
+        open_file(path)
+
+    def _on_err(self, msg: str) -> None:
+        self._gen_btn.configure(state="normal", text="Generate Document")
+        self._app.notify(f"Generation failed: {msg}", "error")
 
 
 class ImportPanel(ctk.CTkFrame):
@@ -845,11 +1520,13 @@ class MarksPanel(ctk.CTkFrame):
         self._app = app
         self._entry_rows: List[Dict] = []
         self._subj_map:   Dict[str, str] = {}  # display label → course_code
-        self._sem_num_map: Dict[str, int] = {}  # "2nd Sem" → 2
+        self._sem_num_map: Dict[str, int] = {}  # "Yr 1 – Sem 1" → 1
         self._current_course    = ""
-        self._current_sem_text  = ""
+        self._current_sem_text  = ""   # full label for exam sheet / status
+        self._current_sem_num: Optional[int] = None
         self._current_batch     = ""
         self._current_hist      = False
+        self._viva_mode         = False   # True for Project / Internship subjects
         self._build()
         self._populate_semesters()
 
@@ -937,54 +1614,83 @@ class MarksPanel(ctk.CTkFrame):
         self._scroll = ctk.CTkScrollableFrame(tc, fg_color="transparent")
         self._scroll.grid(row=1, column=0, sticky="nsew", padx=8, pady=(0, 8))
 
-        # Action buttons
-        br = ctk.CTkFrame(self, fg_color="transparent")
-        br.pack(pady=10)
+        # Action buttons — Row 1: data management
+        br1 = ctk.CTkFrame(self, fg_color="transparent")
+        br1.pack(pady=(8, 2))
 
         self._save_btn = IconButton(
-            br, text="Save All Marks", icon="💾",
+            br1, text="Save All Marks", icon="💾",
             fg_color=COLOR_ACCENT2, hover_color="#2db38a",
-            font=("Segoe UI", 12, "bold"), width=180, height=44,
+            font=("Segoe UI", 12, "bold"), width=180, height=40,
             command=self._save_all,
         )
         self._save_btn.pack(side="left", padx=6)
 
         self._export_btn = IconButton(
-            br, text="Export to Excel", icon="📤",
+            br1, text="Export to Excel", icon="📤",
             fg_color=COLOR_ACCENT, hover_color="#3a75e0",
-            width=160, height=44, command=self._export,
+            width=160, height=40, command=self._export,
         )
         self._export_btn.pack(side="left", padx=6)
 
         IconButton(
-            br, text="Import from Excel", icon="📥",
+            br1, text="Import from Excel", icon="📥",
             fg_color=COLOR_CARD, hover_color=COLOR_HOVER,
-            width=170, height=44, command=self._import,
+            width=170, height=40, command=self._import,
         ).pack(side="left", padx=6)
 
         IconButton(
-            br, text="Open Output", icon="📂",
+            br1, text="Open Output Folder", icon="📂",
             fg_color=COLOR_CARD, hover_color=COLOR_HOVER,
-            width=130, height=44,
-            command=lambda: open_folder(OUTPUT_DIR),
+            width=165, height=40,
+            command=lambda: open_folder(OUTPUT_MARKS_DIR),
         ).pack(side="left", padx=6)
 
+        # Action buttons — Row 2: document generation
+        br2 = ctk.CTkFrame(self, fg_color="transparent")
+        br2.pack(pady=(2, 10))
+
         IconButton(
-            br, text="Print Exam Sheet", icon="🖨",
+            br2, text="Print Exam Sheet", icon="🖨",
             fg_color="#7c3aed", hover_color="#6d28d9",
-            font=("Segoe UI", 12, "bold"), width=180, height=44,
+            font=("Segoe UI", 12, "bold"), width=180, height=40,
             command=self._print_exam_sheet,
         ).pack(side="left", padx=6)
 
+        IconButton(
+            br2, text="Viva & Attend Sheet", icon="📋",
+            fg_color="#0e7490", hover_color="#0c6478",
+            font=("Segoe UI", 12, "bold"), width=200, height=40,
+            command=self._gen_viva_attend,
+        ).pack(side="left", padx=6)
+
+        # Viva mode badge — revealed when a Project/Internship subject is loaded
+        self._viva_badge = ctk.CTkLabel(
+            br2, text="  ⚡ Project / Viva Mode  ",
+            font=("Segoe UI", 11, "bold"),
+            text_color="#ffffff",
+            fg_color="#0e7490",
+            corner_radius=8,
+        )
+
     # ── Header rebuild ────────────────────────────────────────────────────
 
-    def _rebuild_header(self, single_assess: bool, cfg: dict = None) -> None:
+    def _rebuild_header(self, single_assess: bool, viva_mode: bool = False,
+                        cfg: dict = None) -> None:
         if cfg is None:
             cfg = me._DEFAULT_MARKS
         for w in self._hdr_frame.winfo_children():
             w.destroy()
         cols = [("S.No", 52), ("Student Name", 230)]
-        if single_assess:
+        if viva_mode:
+            vm = me._VIVA_MARKS
+            cols += [
+                (f"Documentation ({vm['documentation']})",      150),
+                (f"Pres. & Viva ({vm['presentation_viva']})",   150),
+                (f"Level of Work ({vm['level_of_work']})",      150),
+                ("Total",                                         90),
+            ]
+        elif single_assess:
             cols.append(("Internal Assessment (100)", 400))
         else:
             cols += [
@@ -1005,7 +1711,7 @@ class MarksPanel(ctk.CTkFrame):
     def _populate_semesters(self) -> None:
         try:
             nums   = me.get_semesters()
-            labels = [me.sem_num_to_text(n) for n in nums]
+            labels = [me.sem_display_label(n) for n in nums]
             self._sem_num_map = dict(zip(labels, nums))
             self._sem_combo.configure(values=labels if labels else ["—"])
             if labels:
@@ -1044,13 +1750,19 @@ class MarksPanel(ctk.CTkFrame):
             self._subj_var.set(display[0])
 
     def _refresh_batch_list(self, sem_num: int) -> None:
-        """Populate batch dropdown — all batches in history mode, else only current-semester ones."""
-        if self._hist_var.get():
+        """Populate batch dropdown with every batch relevant for sem_num.
+
+        Uses get_qualified_batches for BOTH normal and history modes so that:
+        - The primary/current-year batch always appears (for new mark entry).
+        - Any batch with recorded marks for sem_num appears (for retrieval/editing).
+        - Any batch with students explicitly enrolled in sem_num appears.
+        The distinction between normal and history mode only affects how students
+        are loaded (LEFT JOIN vs INNER JOIN), not which batches are listed.
+        """
+        primary = me.expected_batch_for_semester(sem_num)
+        batches = db.get_qualified_batches(sem_num, primary)
+        if not batches:
             batches = sorted({s["batch"] for s in db.get_all_students() if s.get("batch")})
-        else:
-            sem_text = me.sem_num_to_text(sem_num)
-            all_stu  = db.filter_students(semester=sem_text)
-            batches  = sorted({s["batch"] for s in all_stu if s.get("batch")})
         self._batch_combo.configure(values=["All"] + batches)
         self._batch_var.set("All")
 
@@ -1067,24 +1779,56 @@ class MarksPanel(ctk.CTkFrame):
         if not course_code:
             self._app.notify("Select a valid subject first.", "warning")
             return
-        sem_text  = self._sem_var.get()
+        sem_num   = self._sem_num_map.get(self._sem_var.get())
+        sem_db    = str(sem_num) if sem_num is not None else ""
         batch     = self._batch_var.get()
         hist_mode = self._hist_var.get()
         if batch == "All":
             self._app.notify("Please select a specific batch before loading.", "warning")
             return
-        rows = db.get_marks_for_subject(
-            course_code, semester=sem_text, batch=batch, history_mode=hist_mode
+
+        # Detect whether this is a Project/Internship subject (viva mode)
+        table = me.syllabus_for_batch(batch)
+        subj_info = me.get_subject(course_code, table)
+        self._viva_mode = (
+            subj_info is not None
+            and subj_info.get("subject_type", "") in me._VIVA_SUBJECT_TYPES
         )
+
+        rows = db.get_marks_for_subject(
+            course_code, semester=sem_db, batch=batch, history_mode=hist_mode
+        )
+        # History mode uses INNER JOIN — returns nothing when no marks are recorded yet.
+        # Auto-fall back to normal mode so the user can enter marks.
+        if not rows and hist_mode:
+            rows = db.get_marks_for_subject(
+                course_code, semester=sem_db, batch=batch, history_mode=False
+            )
+            if rows:
+                self._hist_var.set(False)
+                hist_mode = False
         self._current_course   = course_code
-        self._current_sem_text = sem_text
+        self._current_sem_num  = sem_num
+        # Full label used in report headers and exam sheet
+        self._current_sem_text = (
+            me.year_sem_label(sem_num) if sem_num is not None else self._sem_var.get()
+        )
         self._current_batch    = batch
         self._current_hist     = hist_mode
         self._render_rows(rows)
+
+        # Show/hide viva mode badge next to the Viva & Attend Sheet button
+        if self._viva_mode:
+            self._viva_badge.pack(side="left", padx=12)
+        else:
+            self._viva_badge.pack_forget()
+
+        mode_note = "  ⚡ Project/Viva Mode" if self._viva_mode else ""
         hist_note = "  [history]" if hist_mode else ""
         self._status_var.set(
-            f"{len(rows)} student(s) loaded  |  subject: {course_code}  |  "
-            f"semester: {sem_text}" + (f"  |  batch: {batch}" if batch else "") + hist_note
+            f"{len(rows)} student(s) loaded  |  {course_code}  |  "
+            f"{self._current_sem_text}" + (f"  |  batch: {batch}" if batch else "")
+            + mode_note + hist_note
         )
 
     def _render_rows(self, rows: List[Dict]) -> None:
@@ -1094,7 +1838,7 @@ class MarksPanel(ctk.CTkFrame):
 
         single_assess = me.is_single_assessment(self._current_course)
         cfg = me.get_marks_config(self._current_course)
-        self._rebuild_header(single_assess, cfg)
+        self._rebuild_header(single_assess, self._viva_mode, cfg)
 
         for i, row in enumerate(rows):
             bg = COLOR_ROW_ODD if i % 2 else COLOR_ROW_EVEN
@@ -1108,7 +1852,44 @@ class MarksPanel(ctk.CTkFrame):
                          text_color=COLOR_TEXT, anchor="w").pack(
                          side="left", padx=4)
 
-            if single_assess:
+            if self._viva_mode:
+                # Project / Internship: Documentation, Presentation & Viva, Level of Work
+                doc_var   = ctk.StringVar(value=str(row["assignment"]))
+                pres_var  = ctk.StringVar(value=str(row["attendance"]))
+                lvl_var   = ctk.StringVar(value=str(row["examination"]))
+                total_var = ctk.StringVar(value=str(row["total"]))
+
+                entry_dict = {
+                    "student_id": row["student_id"],
+                    "name":       row["name"],
+                    "doc_var":    doc_var,
+                    "pres_var":   pres_var,
+                    "lvl_var":    lvl_var,
+                    "total_var":  total_var,
+                }
+
+                def _make_tracer(ed=entry_dict):
+                    def _trace(*_):
+                        self._update_total(ed)
+                    return _trace
+
+                tracer = _make_tracer()
+                for var, width in [(doc_var, 150), (pres_var, 150), (lvl_var, 150)]:
+                    ent = ctk.CTkEntry(
+                        fr, textvariable=var, width=width, font=FONT_BODY,
+                        fg_color=COLOR_ENTRY_BG, border_color=COLOR_BORDER,
+                        justify="center",
+                    )
+                    ent.pack(side="left", padx=4, pady=3)
+                    var.trace_add("write", tracer)
+
+                ctk.CTkLabel(
+                    fr, textvariable=total_var, width=90,
+                    font=("Segoe UI", 11, "bold"),
+                    text_color=COLOR_ACCENT2, anchor="center",
+                ).pack(side="left", padx=4)
+
+            elif single_assess:
                 assess_var = ctk.StringVar(value=str(row["examination"]))
                 entry_dict = {
                     "student_id":  row["student_id"],
@@ -1160,9 +1941,14 @@ class MarksPanel(ctk.CTkFrame):
 
     def _update_total(self, ed: Dict) -> None:
         try:
-            total = (int(ed["assign_var"].get() or 0)
-                     + int(ed["attend_var"].get() or 0)
-                     + int(ed["exam_var"].get() or 0))
+            if self._viva_mode:
+                total = (int(ed["doc_var"].get() or 0)
+                         + int(ed["pres_var"].get() or 0)
+                         + int(ed["lvl_var"].get() or 0))
+            else:
+                total = (int(ed["assign_var"].get() or 0)
+                         + int(ed["attend_var"].get() or 0)
+                         + int(ed["exam_var"].get() or 0))
             ed["total_var"].set(str(total))
         except ValueError:
             ed["total_var"].set("?")
@@ -1180,15 +1966,30 @@ class MarksPanel(ctk.CTkFrame):
         errors: List[str] = []
         single_assess = me.is_single_assessment(self._current_course)
         cfg = me.get_marks_config(self._current_course)
+        vm  = me._VIVA_MARKS
 
         for er in self._entry_rows:
             try:
-                if single_assess:
+                if self._viva_mode:
+                    d = int(er["doc_var"].get() or 0)
+                    p = int(er["pres_var"].get() or 0)
+                    l = int(er["lvl_var"].get() or 0)
+                    if not (0 <= d <= vm["documentation"]
+                            and 0 <= p <= vm["presentation_viva"]
+                            and 0 <= l <= vm["level_of_work"]):
+                        errors.append(
+                            f"{er['name']}: out of range "
+                            f"(Doc≤{vm['documentation']}, Viva≤{vm['presentation_viva']}, "
+                            f"Level≤{vm['level_of_work']})"
+                        )
+                        continue
+                    db.upsert_mark(er["student_id"], self._current_course, self._current_sem_num, d, p, l)
+                elif single_assess:
                     e = int(er["assess_var"].get() or 0)
                     if not (0 <= e <= 100):
                         errors.append(f"{er['name']}: out of range (0–100)")
                         continue
-                    db.upsert_mark(er["student_id"], self._current_course, 0, 0, e)
+                    db.upsert_mark(er["student_id"], self._current_course, self._current_sem_num, 0, 0, e)
                 else:
                     a = int(er["assign_var"].get() or 0)
                     t = int(er["attend_var"].get() or 0)
@@ -1201,7 +2002,7 @@ class MarksPanel(ctk.CTkFrame):
                             f"(A≤{cfg['assignment']}, T≤{cfg['attendance']}, E≤{cfg['examination']})"
                         )
                         continue
-                    db.upsert_mark(er["student_id"], self._current_course, a, t, e)
+                    db.upsert_mark(er["student_id"], self._current_course, self._current_sem_num, a, t, e)
                 saved += 1
             except (ValueError, Exception) as exc:
                 errors.append(f"{er['name']}: {exc}")
@@ -1226,31 +2027,60 @@ class MarksPanel(ctk.CTkFrame):
         if not subj:
             self._app.notify("Subject not found in syllabus.", "error")
             return
-        sem_num = me.sem_text_to_num(self._current_sem_text)
+        sem_num = self._current_sem_num
         if sem_num is None:
             self._app.notify("Cannot map semester to a number.", "error")
             return
         rows = db.get_marks_for_subject(
             self._current_course,
-            semester=self._current_sem_text,
+            semester=str(sem_num),
             batch=self._current_batch,
             history_mode=self._current_hist,
         )
         if not rows:
             self._app.notify("No students to export.", "warning")
             return
-        try:
-            path = me.generate_marks_sheet(
-                course_code=self._current_course,
+
+        if self._viva_mode:
+            # Project / Internship → show signer dialog then generate viva sheet
+            dlg = VivaExportDialog(
+                self,
                 subject_name=subj["subject_name"],
-                semester_num=sem_num,
-                batch=self._current_batch,
-                students=rows,
+                course_code=self._current_course,
             )
-            self._app.notify(f"Exported: {os.path.basename(path)}", "success")
-        except Exception as exc:
-            logger.exception("Export failed: %s", exc)
-            self._app.notify(f"Export failed: {exc}", "error")
+            self.wait_window(dlg)
+            if not dlg.result:
+                return
+            try:
+                path = me.generate_viva_sheet(
+                    course_code=self._current_course,
+                    subject_name=subj["subject_name"],
+                    semester_num=sem_num,
+                    batch=self._current_batch,
+                    students=rows,
+                    subject_teacher_name=dlg.result["teacher_name"],
+                    subject_expert_name=dlg.result["expert_name"],
+                )
+                self._app.notify(
+                    f"Practical sheet exported: {os.path.basename(path)}", "success"
+                )
+                open_file(path)
+            except Exception as exc:
+                logger.exception("Viva export failed: %s", exc)
+                self._app.notify(f"Export failed: {exc}", "error")
+        else:
+            try:
+                path = me.generate_marks_sheet(
+                    course_code=self._current_course,
+                    subject_name=subj["subject_name"],
+                    semester_num=sem_num,
+                    batch=self._current_batch,
+                    students=rows,
+                )
+                self._app.notify(f"Exported: {os.path.basename(path)}", "success")
+            except Exception as exc:
+                logger.exception("Export failed: %s", exc)
+                self._app.notify(f"Export failed: {exc}", "error")
 
     def _import(self) -> None:
         path = filedialog.askopenfilename(
@@ -1283,7 +2113,7 @@ class MarksPanel(ctk.CTkFrame):
         # Infer program from loaded students
         rows = db.get_marks_for_subject(
             self._current_course,
-            semester=self._current_sem_text,
+            semester=str(self._current_sem_num) if self._current_sem_num else "",
             batch=self._current_batch,
             history_mode=self._current_hist,
         )
@@ -1330,6 +2160,65 @@ class MarksPanel(ctk.CTkFrame):
             open_file(path)
         except Exception as exc:
             logger.exception("Exam sheet generation failed: %s", exc)
+            self._app.notify(f"Generation failed: {exc}", "error")
+
+    def _gen_viva_attend(self) -> None:
+        """Generate a combined Practical Marks + Attendance register workbook."""
+        if not self._current_course:
+            self._app.notify("Load students first, then generate the sheet.", "warning")
+            return
+        if not self._current_batch:
+            self._app.notify("Please select a specific batch before generating.", "warning")
+            return
+        if not self._entry_rows:
+            self._app.notify("No students loaded. Click 'Load Students' first.", "warning")
+            return
+
+        table = me.syllabus_for_batch(self._current_batch)
+        subj  = me.get_subject(self._current_course, table)
+        subject_name = subj["subject_name"] if subj else self._current_course
+
+        sem_num = self._current_sem_num
+        if sem_num is None:
+            self._app.notify("Cannot map semester to a number.", "error")
+            return
+
+        rows = db.get_marks_for_subject(
+            self._current_course,
+            semester=str(sem_num),
+            batch=self._current_batch,
+            history_mode=self._current_hist,
+        )
+        if not rows:
+            self._app.notify("No students to export.", "warning")
+            return
+
+        dlg = VivaExportDialog(
+            self,
+            subject_name=subject_name,
+            course_code=self._current_course,
+        )
+        self.wait_window(dlg)
+        if not dlg.result:
+            return
+
+        try:
+            path = me.generate_viva_attend_sheet(
+                course_code=self._current_course,
+                subject_name=subject_name,
+                semester_num=sem_num,
+                batch=self._current_batch,
+                students=rows,
+                is_project=self._viva_mode,
+                subject_teacher_name=dlg.result["teacher_name"],
+                subject_expert_name=dlg.result["expert_name"],
+            )
+            self._app.notify(
+                f"Viva & Attend sheet generated: {os.path.basename(path)}", "success"
+            )
+            open_file(path)
+        except Exception as exc:
+            logger.exception("Viva+Attend generation failed: %s", exc)
             self._app.notify(f"Generation failed: {exc}", "error")
 
     def refresh(self) -> None:
@@ -1437,7 +2326,7 @@ class App(ctk.CTk):
         self.students_panel = StudentsPanel(self._content, self)
         self.marks_panel    = MarksPanel(self._content, self)
         self.import_panel   = ImportPanel(self._content, self)
-        self.generate_panel = GeneratePanel(self._content, self, self.students_panel)
+        self.generate_panel = GeneratePanel(self._content, self)
 
         self._panels = {
             "dashboard": self.dashboard,
@@ -1467,8 +2356,7 @@ class App(ctk.CTk):
         elif key == "marks":
             self.marks_panel.refresh()
         elif key == "generate":
-            self.generate_panel.refresh_students()
-            self.generate_panel._refresh_templates()
+            self.generate_panel.refresh()
         elif key == "import":
             pass
 

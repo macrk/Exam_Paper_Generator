@@ -3,7 +3,7 @@ marks_import.py - Parse a filled internal_marks_template.xlsx and store
                   the marks in the internal_marks table of student.db.
 """
 import logging
-from typing import Tuple, Dict, List
+from typing import Tuple, Dict, List, Optional
 
 import openpyxl
 
@@ -59,6 +59,11 @@ def import_marks_from_excel(path: str) -> Tuple[bool, str, Dict]:
     cfg           = me.get_marks_config(course_code)
     single_assess = me.is_single_assessment(course_code)
 
+    # ── Look up semester number for history stamping ──
+    _subj_info = (me.get_subject(course_code, "new_syllabus")
+                  or me.get_subject(course_code, "old_syllabus"))
+    _import_sem_num: Optional[int] = int(_subj_info["semester"]) if _subj_info else None
+
     # ── Build name → student_id lookup from DB ──
     all_students = db.get_all_students()
     name_to_id: Dict[str, str] = {s["name"].strip().lower(): s["student_id"] for s in all_students}
@@ -105,7 +110,7 @@ def import_marks_from_excel(path: str) -> Tuple[bool, str, Dict]:
             continue
 
         try:
-            db.upsert_mark(student_id, course_code, assign, attend, exam)
+            db.upsert_mark(student_id, course_code, _import_sem_num, assign, attend, exam)
             saved += 1
         except Exception as exc:
             error_msgs.append(f"Row {row} ({name_raw}): DB error – {exc}")

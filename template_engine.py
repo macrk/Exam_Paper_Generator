@@ -6,7 +6,7 @@ import re
 import logging
 from typing import Dict, Any, List, Tuple
 from docxtpl import DocxTemplate
-from config import TEMPLATE_DIR, OUTPUT_DIR
+from config import TEMPLATE_DIR, OUTPUT_STUDENTS_DIR as OUTPUT_DIR
 
 logger = logging.getLogger(__name__)
 

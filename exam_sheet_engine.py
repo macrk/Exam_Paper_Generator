@@ -15,7 +15,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-from config import OUTPUT_DIR
+from config import OUTPUT_EXAM_DIR as OUTPUT_DIR
 
 logger = logging.getLogger(__name__)
 

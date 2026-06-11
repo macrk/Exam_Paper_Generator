@@ -17,6 +17,10 @@ def filter_by(faculty="", program="", semester="", batch="") -> List[Dict]:
     return db.filter_students(faculty, program, semester, batch)
 
 
+def search_and_filter(query="", faculty="", program="", semester="", batch="") -> List[Dict]:
+    return db.search_and_filter_students(query, faculty, program, semester, batch)
+
+
 def get_one(student_id: str) -> Optional[Dict]:
     return db.get_student(student_id)
 

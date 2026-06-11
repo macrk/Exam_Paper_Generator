@@ -56,3 +56,18 @@ def format_date(value: str) -> str:
 
 def truncate(text: str, max_len: int = 40) -> str:
     return text if len(text) <= max_len else text[:max_len - 1] + "…"
+
+
+def clean_phone(val: str) -> str:
+    """Normalize phone number — strip float .0 suffix Excel writes (e.g. '9841234567.0' → '9841234567')."""
+    val = str(val).strip()
+    if not val:
+        return val
+    if "." in val:
+        try:
+            f = float(val)
+            if f == int(f) and f >= 0:
+                return str(int(f))
+        except (ValueError, OverflowError):
+            pass
+    return val
