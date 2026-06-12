@@ -12,12 +12,14 @@ import re
 from typing import Dict, List, Optional
 
 from docx import Document
+from docx.enum.section import WD_ORIENTATION
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from docx.shared import Cm, Pt
 
 import database as db
 import marks_engine as me
-from config import TEMPLATE_DIR, OUTPUT_DOCUMENTS_DIR as OUTPUT_DIR
+from config import BASE_DIR, TEMPLATE_DIR, OUTPUT_DOCUMENTS_DIR as OUTPUT_DIR
 
 logger = logging.getLogger(__name__)
 
@@ -79,7 +81,6 @@ ORDERED_TEMPLATES = [
     "Assignment_template.docx",
     "Coverpage_template.docx",
     "Facuilty Attendance for all_template.docx",
-    "Internal_exam.docx",
     "Marks Ledger_template.docx",
     "Students Attendance Template.docx",
     "Teacher's Log Book_template.docx",
@@ -94,6 +95,15 @@ def _sem_text(semester: str) -> str:
     """Format canonical semester string '1'–'8' as a human-readable label for documents."""
     try:
         return me.year_sem_label(int(semester))
+    except (ValueError, TypeError):
+        return semester
+
+
+def _sem_short_text(semester: str) -> str:
+    """Short semester label: '1st Semester', '2nd Semester', etc."""
+    try:
+        n = int(semester)
+        return f"{me._ORDINALS.get(n, str(n))} Semester"
     except (ValueError, TypeError):
         return semester
 
@@ -150,14 +160,288 @@ def _set_para_text(para, text: str) -> None:
     para._p.append(new_r)
 
 
-def _fill_subject_semester(doc: Document, subject: str, semester: str) -> None:
-    """Find the 'Subject: ... Semester:' paragraph and fill both values."""
+def _fill_subject_semester(doc: Document, subject: str, semester: str,
+                            font_pt: Optional[float] = None,
+                            bold_labels: bool = False) -> None:
+    """Fill Subject/Semester paragraph using a right-aligned tab stop.
+
+    font_pt:     override font size for all runs (None = keep template size).
+    bold_labels: make 'Subject:' and 'Semester:' bold; values stay normal.
+    """
     for para in doc.paragraphs:
         if "Subject:" in para.text and "Semester" in para.text:
-            _set_para_text(
-                para, f"Subject: {subject:<60}Semester: {semester}"
+            saved_rPr = None
+            if para.runs:
+                rPr_el = para.runs[0]._r.find(qn("w:rPr"))
+                saved_rPr = copy.deepcopy(rPr_el) if rPr_el is not None else None
+
+            for run in list(para.runs):
+                para._p.remove(run._r)
+
+            def _make_rPr(bold: bool = False) -> Optional[OxmlElement]:
+                rPr = OxmlElement("w:rPr")
+                # Carry over non-bold/non-size props from template
+                if saved_rPr is not None:
+                    for child in saved_rPr:
+                        local = child.tag.split("}")[-1] if "}" in child.tag else child.tag
+                        if local not in ("b", "bCs", "sz", "szCs"):
+                            rPr.append(copy.deepcopy(child))
+                if bold:
+                    rPr.append(OxmlElement("w:b"))
+                    rPr.append(OxmlElement("w:bCs"))
+                if font_pt is not None:
+                    val = str(int(font_pt * 2))   # half-points
+                    sz = OxmlElement("w:sz");  sz.set(qn("w:val"), val)
+                    szCs = OxmlElement("w:szCs"); szCs.set(qn("w:val"), val)
+                    rPr.append(sz); rPr.append(szCs)
+                return rPr if len(rPr) else None
+
+            def _run(text: str, bold: bool = False) -> OxmlElement:
+                r = OxmlElement("w:r")
+                rPr = _make_rPr(bold)
+                if rPr is not None:
+                    r.append(rPr)
+                t = OxmlElement("w:t")
+                t.text = text
+                t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+                r.append(t)
+                return r
+
+            def _tab_run() -> OxmlElement:
+                r = OxmlElement("w:r")
+                rPr = _make_rPr(False)
+                if rPr is not None:
+                    r.append(rPr)
+                r.append(OxmlElement("w:tab"))
+                return r
+
+            para._p.append(_run("Subject: ", bold=bold_labels))
+            para._p.append(_run(subject))
+            para._p.append(_tab_run())
+            para._p.append(_run("Semester: ", bold=bold_labels))
+            para._p.append(_run(semester))
+
+            # Right-aligned tab stop at text-area right edge
+            sec = doc.sections[0]
+            text_w_twips = int(
+                (sec.page_width - sec.left_margin - sec.right_margin) / 635
             )
+            pPr = para._p.get_or_add_pPr()
+            for old in pPr.findall(qn("w:tabs")):
+                pPr.remove(old)
+            tabs_el = OxmlElement("w:tabs")
+            tab_el  = OxmlElement("w:tab")
+            tab_el.set(qn("w:val"), "right")
+            tab_el.set(qn("w:pos"), str(text_w_twips))
+            tabs_el.append(tab_el)
+            pPr.append(tabs_el)
             return
+
+
+# ──────────────────────────── Print layout helpers ──────────────────────────
+
+def _set_portrait_narrow(doc: Document,
+                         top_cm: float = 3.5, bottom_cm: float = 1.5,
+                         left_cm: float = 1.5, right_cm: float = 1.5) -> None:
+    """Portrait A4 with margins suited for a logo header.
+
+    top_cm=3.5 leaves ~2.7 cm of header area (3.5 - 0.8 header_distance)
+    for a logo row (~1.5 cm) plus a bottom-border separator.
+    """
+    sec = doc.sections[0]
+    if sec.page_width > sec.page_height:
+        sec.page_width, sec.page_height = sec.page_height, sec.page_width
+    sec.orientation   = WD_ORIENTATION.PORTRAIT
+    sec.top_margin    = Cm(top_cm)
+    sec.bottom_margin = Cm(bottom_cm)
+    sec.left_margin   = Cm(left_cm)
+    sec.right_margin  = Cm(right_cm)
+    # Push header closer to the top edge so the logo doesn't crowd body text
+    pgMar = sec._sectPr.find(qn("w:pgMar"))
+    if pgMar is not None:
+        pgMar.set(qn("w:header"), str(int(Cm(0.8) / 635)))
+
+
+def _remove_table_borders(table) -> None:
+    """Make all table borders invisible."""
+    tbl = table._tbl
+    tblPr = tbl.find(qn("w:tblPr"))
+    if tblPr is None:
+        tblPr = OxmlElement("w:tblPr")
+        tbl.insert(0, tblPr)
+    tblBorders = OxmlElement("w:tblBorders")
+    for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        b = OxmlElement(f"w:{side}")
+        b.set(qn("w:val"), "none")
+        b.set(qn("w:sz"), "0")
+        b.set(qn("w:space"), "0")
+        b.set(qn("w:color"), "auto")
+        tblBorders.append(b)
+    tblPr.append(tblBorders)
+
+
+def _rebuild_assignment_header(doc: Document) -> None:
+    """Relocate the template's own logo images into a proper 3-column layout.
+
+    The template's header already contains two inline logo runs (TU first,
+    UC second) inside Para[0].  This function:
+      1. Extracts those two logo runs — no new images are added.
+      2. Moves the TU run to a left column and the UC run to a right column.
+      3. Places the remaining text paragraphs (college name, address, etc.)
+         in the centre column, preserving all original fonts/sizes/bold.
+      4. Fixes alignment (CENTER) and strips space-padding runs.
+    """
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+    hdr    = doc.sections[0].header
+    hdr_el = hdr._element
+
+    # ── Step 1: save all existing header paragraphs ───────────────────────────
+    saved_p_elems = list(hdr_el.findall(qn("w:p")))
+
+    # ── Step 2: pull logo runs out of Para[0] ─────────────────────────────────
+    # Para[0] structure: run(TU drawing), run(UC drawing), run(spaces), run(text)
+    tu_run = uc_run = None
+    if saved_p_elems:
+        logo_runs = []
+        for r in list(saved_p_elems[0].findall(qn("w:r"))):
+            if r.find(qn("w:drawing")) is not None:
+                logo_runs.append(r)
+                saved_p_elems[0].remove(r)   # detach from paragraph
+        if len(logo_runs) >= 1:
+            tu_run = logo_runs[0]
+        if len(logo_runs) >= 2:
+            uc_run = logo_runs[1]
+
+    # ── Step 3: clear header, build borderless 3-column table ─────────────────
+    for child in list(hdr_el):
+        hdr_el.remove(child)
+
+    sec        = doc.sections[0]
+    text_w     = sec.page_width - sec.left_margin - sec.right_margin   # EMUs
+    logo_col_w = Cm(3.2)           # wide enough for TU logo (~2.88 cm)
+    mid_w      = text_w - 2 * logo_col_w
+
+    tbl = hdr.add_table(rows=1, cols=3, width=text_w)
+    _remove_table_borders(tbl)
+
+    def _set_cell_w(cell, emu: int) -> None:
+        tcPr = cell._tc.get_or_add_tcPr()
+        tcW  = tcPr.find(qn("w:tcW"))
+        if tcW is None:
+            tcW = OxmlElement("w:tcW")
+            tcPr.append(tcW)
+        tcW.set(qn("w:w"),    str(int(emu / 635)))
+        tcW.set(qn("w:type"), "dxa")
+
+    _set_cell_w(tbl.cell(0, 0), logo_col_w)
+    _set_cell_w(tbl.cell(0, 1), mid_w)
+    _set_cell_w(tbl.cell(0, 2), logo_col_w)
+
+    for cell in tbl.row_cells(0):
+        tcPr   = cell._tc.get_or_add_tcPr()
+        vAlign = OxmlElement("w:vAlign")
+        vAlign.set(qn("w:val"), "center")
+        tcPr.append(vAlign)
+
+    # ── Step 4: UC logo run → left cell ──────────────────────────────────────
+    left_p = tbl.cell(0, 0).paragraphs[0]
+    left_p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    if uc_run is not None:
+        left_p._p.append(uc_run)
+
+    # ── Step 5: text paragraphs → middle cell (all fonts/sizes kept as-is) ───
+    mid_tc = tbl.cell(0, 1)._tc
+    for p in mid_tc.findall(qn("w:p")):   # remove auto-created empty para
+        mid_tc.remove(p)
+
+    for p_el in saved_p_elems:
+        # Ensure CENTER alignment; preserve if already set
+        pPr = p_el.find(qn("w:pPr"))
+        if pPr is None:
+            pPr = OxmlElement("w:pPr")
+            p_el.insert(0, pPr)
+        if pPr.find(qn("w:jc")) is None:
+            jc = OxmlElement("w:jc")
+            jc.set(qn("w:val"), "center")
+            pPr.append(jc)
+        # Remove space-only runs (were used for manual centering in template)
+        for r in list(p_el.findall(qn("w:r"))):
+            t_els = r.findall(qn("w:t"))
+            if t_els and all((t.text or "").strip() == "" for t in t_els):
+                p_el.remove(r)
+        mid_tc.append(p_el)
+
+    # ── Step 6: TU logo run → right cell ─────────────────────────────────────
+    right_p = tbl.cell(0, 2).paragraphs[0]
+    right_p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    if tu_run is not None:
+        right_p._p.append(tu_run)
+
+    # ── Step 7: thin separator line beneath header ────────────────────────────
+    sep  = hdr.add_paragraph()
+    pPr  = sep._p.get_or_add_pPr()
+    pBdr = OxmlElement("w:pBdr")
+    btm  = OxmlElement("w:bottom")
+    btm.set(qn("w:val"),   "single")
+    btm.set(qn("w:sz"),    "6")
+    btm.set(qn("w:space"), "1")
+    btm.set(qn("w:color"), "000000")
+    pBdr.append(btm)
+    pPr.append(pBdr)
+
+
+def _calc_row_height(section, n_rows: int,
+                     pre_table_cm: float = 2.5) -> float:
+    """Compute per-row height (cm) so n_rows fit within one body page.
+
+    pre_table_cm: estimated height of paragraphs above the table
+                  (title + subject line + blank lines).
+    """
+    usable_cm  = (section.page_height - section.top_margin - section.bottom_margin) / 360000
+    available  = usable_cm - pre_table_cm
+    row_ht     = available / n_rows
+    return max(0.45, min(0.75, row_ht))
+
+
+def _compact_table(table, row_ht_cm: float = 0.5, font_pt: float = 9.5,
+                   header_rows: int = 1) -> None:
+    """Lock all rows to an exact fixed height and reduce font for single-page fit.
+
+    header_rows: first N rows get row_ht_cm + 0.1 cm to stay slightly taller.
+    """
+    for r_idx, row in enumerate(table.rows):
+        ht = Cm(row_ht_cm + 0.1 if r_idx < header_rows else row_ht_cm)
+        tr = row._tr
+        trPr = tr.find(qn("w:trPr"))
+        if trPr is None:
+            trPr = OxmlElement("w:trPr")
+            tr.insert(0, trPr)
+        trH = trPr.find(qn("w:trHeight"))
+        if trH is None:
+            trH = OxmlElement("w:trHeight")
+            trPr.append(trH)
+        trH.set(qn("w:val"), str(int(ht / 635)))   # EMU → twips
+        trH.set(qn("w:hRule"), "exact")
+        for cell in _unique_cells(row):
+            for para in cell.paragraphs:
+                for run in para.runs:
+                    run.font.size = Pt(font_pt)
+
+
+def _set_table_full_width(table) -> None:
+    """Force table to span 100 % of the text area (overrides any fixed widths)."""
+    tbl = table._tbl
+    tblPr = tbl.find(qn("w:tblPr"))
+    if tblPr is None:
+        tblPr = OxmlElement("w:tblPr")
+        tbl.insert(0, tblPr)
+    tblW = tblPr.find(qn("w:tblW"))
+    if tblW is None:
+        tblW = OxmlElement("w:tblW")
+        tblPr.append(tblW)
+    tblW.set(qn("w:w"), "5000")    # 5000 fiftieths-of-a-percent = 100 %
+    tblW.set(qn("w:type"), "pct")
 
 
 def _set_cell_text(cell, text: str) -> None:
@@ -212,16 +496,25 @@ def _ensure_data_rows(table, header_count: int, needed: int,
 
 def generate_assignment(semester: str, batch: str,
                         subject_name: str) -> str:
-    """Pre-fill Assignment_template.docx with student names."""
+    """Pre-fill Assignment_template.docx with student names.
+
+    Layout: portrait A4, logo header, dynamic row height so the exact number
+    of students (not a fixed 34) fills one page.
+    """
     students = db.filter_students(batch=batch) if batch else db.filter_students(semester=semester)
     doc = _open_template("Assignment_template.docx")
-    _fill_subject_semester(doc, subject_name, _sem_text(semester))
+
+    # Page layout first — header and tab-stop calculations depend on dimensions
+    _set_portrait_narrow(doc)
+    _rebuild_assignment_header(doc)
+    _fill_subject_semester(doc, subject_name, _sem_text(semester),
+                           font_pt=11, bold_labels=True)
 
     table = doc.tables[0]
-    # Template has 1 header row + 16 blank rows
+    _set_table_full_width(table)
+
     HEADER = 1
-    needed = len(students)
-    _ensure_data_rows(table, HEADER, needed, template_row_idx=HEADER)
+    _ensure_data_rows(table, HEADER, len(students), template_row_idx=HEADER)
 
     for i, stu in enumerate(students):
         cells = _unique_cells(table.rows[HEADER + i])
@@ -229,27 +522,104 @@ def generate_assignment(semester: str, batch: str,
             _set_cell_text(cells[0], str(i + 1))
             _set_cell_text(cells[1], stu["name"])
 
+    # Row height sized to fit exactly these students on one page
+    row_ht = _calc_row_height(doc.sections[0], n_rows=len(table.rows))
+    _compact_table(table, row_ht_cm=row_ht, font_pt=9.5, header_rows=HEADER)
+
     return _save_doc(doc, _safe_name("Assignment", subject_name[:25], semester, batch))
 
 
 # ──────────────────────────── 2. Cover Page ───────────────────────────────
 
-def generate_coverpage(title: str, year: str, semester: str = "") -> str:
-    """Fill Coverpage_template.docx title and year."""
+def _fill_coverpage_textbox(p_el, faculty: str, subject: str, class_time: str) -> None:
+    """Fill and bold the Name of Faculty / Subject / Class time lines in the
+    floating textbox that lives inside P15 of the cover page template."""
+    txbx_content = p_el.find('.//' + qn("w:txbxContent"))
+    if txbx_content is None:
+        return
+
+    field_map = {
+        "name of faculty:": faculty,
+        "subject:": subject,
+        "class time:": class_time,
+    }
+
+    for w_p in txbx_content.findall(qn("w:p")):
+        para_text = "".join(
+            (t.text or "") for t in w_p.findall('.//' + qn("w:t"))
+        ).strip().lower()
+
+        matched_value = next(
+            (v for k, v in field_map.items() if k in para_text), None
+        )
+        if matched_value is None:
+            continue
+
+        # Make every existing run's label text bold
+        for w_r in w_p.findall(qn("w:r")):
+            rPr = w_r.find(qn("w:rPr"))
+            if rPr is None:
+                rPr = OxmlElement("w:rPr")
+                w_r.insert(0, rPr)
+            if rPr.find(qn("w:b")) is None:
+                rPr.insert(0, OxmlElement("w:b"))
+            if rPr.find(qn("w:bCs")) is None:
+                rPr.insert(1, OxmlElement("w:bCs"))
+
+        if matched_value:
+            # Inherit font/size from first run's rPr, but without bold
+            first_r = w_p.find(qn("w:r"))
+            val_rPr = None
+            if first_r is not None:
+                src_rPr = first_r.find(qn("w:rPr"))
+                if src_rPr is not None:
+                    val_rPr = copy.deepcopy(src_rPr)
+                    for tag in ("w:b", "w:bCs"):
+                        el = val_rPr.find(qn(tag))
+                        if el is not None:
+                            val_rPr.remove(el)
+
+            val_r = OxmlElement("w:r")
+            if val_rPr is not None:
+                val_r.append(val_rPr)
+            t_el = OxmlElement("w:t")
+            t_el.text = matched_value
+            t_el.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+            val_r.append(t_el)
+            w_p.append(val_r)
+
+
+def generate_coverpage(title: str, year: str, semester: str = "",
+                       faculty: str = "", subject: str = "",
+                       class_time: str = "") -> str:
+    """Fill Coverpage_template.docx with title, year, semester, and optional
+    faculty / subject / class time values inside the decorative textbox."""
     doc = _open_template("Coverpage_template.docx")
 
     for para in doc.paragraphs:
         pt = para.text.strip()
-        # The title paragraph contains "Register" and a year number
         if "Register" in pt and any(c.isdigit() for c in pt):
             _set_para_text(para, f"{title}, {year}")
             break
 
-    if semester:
-        for para in doc.paragraphs:
-            if para.text.strip().startswith("Semester:"):
-                _set_para_text(para, f"Semester: {semester}")
-                break
+    for para in doc.paragraphs:
+        if para.text.strip().startswith("Semester:"):
+            # Update the semester text run in-place (preserves drawing run)
+            if semester:
+                sem_label = _sem_short_text(semester)
+                for child in para._p:
+                    if child.tag == qn("w:r"):
+                        t_el = child.find(qn("w:t"))
+                        if t_el is not None:
+                            t_el.text = f"Semester: {sem_label}"
+                            t_el.set(
+                                "{http://www.w3.org/XML/1998/namespace}space",
+                                "preserve",
+                            )
+                            break
+            # Fill the floating textbox with faculty / subject / class time
+            _fill_coverpage_textbox(para._p, faculty, subject, class_time)
+            break
 
     return _save_doc(doc, _safe_name("Coverpage", title[:25], year))
 
@@ -338,7 +708,7 @@ def generate_internal_exam(
             _set_cell_text(cells[0], str(i + 1))
             _set_cell_text(cells[1], stu["name"])
             _set_cell_text(cells[2], stu["student_id"])
-            _set_cell_text(cells[3], str(stu.get("total", "")))
+            _set_cell_text(cells[3], str(stu["total"]) if stu.get("has_marks") else "")
 
         # Update footer (now shifted down by len(students)-1)
         footer_row = table.rows[FOOTER_ROW + len(students) - 1]
@@ -359,23 +729,23 @@ def generate_marks_ledger(
     batch: str,
     course_code: str,
     subject_name: str,
-    midterm_key: str,    # 'assignment'|'attendance'|'examination'|'total'
     midterm_fm: str,
     midterm_pm: str,
-    preboard_key: str,   # same options, or '' for blank
     preboard_fm: str,
     preboard_pm: str,
 ) -> str:
-    """Fill Marks Ledger with students + marks mapped to Mid-Term / Pre-Board columns."""
+    """Fill Marks Ledger with students and FM/PM for Mid-Term and Pre-Board columns."""
     students = db.get_marks_for_subject(course_code, semester=semester, batch=batch)
     doc = _open_template("Marks Ledger_template.docx")
-    _fill_subject_semester(doc, subject_name, _sem_text(semester))
+    _set_portrait_narrow(doc)
+    _fill_subject_semester(doc, subject_name, _sem_text(semester),
+                           font_pt=11, bold_labels=True)
 
     table = doc.tables[0]
     # Template: R00 group header, R01 column label header, R02+ blank data rows
     HEADER = 2
-    needed = len(students)
-    _ensure_data_rows(table, HEADER, needed, template_row_idx=HEADER)
+    _ensure_data_rows(table, HEADER, len(students), template_row_idx=HEADER)
+    _set_table_full_width(table)
 
     for i, stu in enumerate(students):
         cells = _unique_cells(table.rows[HEADER + i])
@@ -385,10 +755,11 @@ def generate_marks_ledger(
             _set_cell_text(cells[1], stu["name"])
             _set_cell_text(cells[2], midterm_fm)
             _set_cell_text(cells[3], midterm_pm)
-            _set_cell_text(cells[4], str(stu.get(midterm_key, "")) if midterm_key else "")
             _set_cell_text(cells[5], preboard_fm)
             _set_cell_text(cells[6], preboard_pm)
-            _set_cell_text(cells[7], str(stu.get(preboard_key, "")) if preboard_key else "")
+
+    row_ht = _calc_row_height(doc.sections[0], n_rows=len(table.rows), pre_table_cm=3.0)
+    _compact_table(table, row_ht_cm=row_ht, font_pt=9.5, header_rows=HEADER)
 
     return _save_doc(
         doc,

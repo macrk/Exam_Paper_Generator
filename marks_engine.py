@@ -520,8 +520,6 @@ def generate_viva_attend_sheet(
 
     output_path = os.path.join(OUTPUT_DIR, output_name)
     hdr = _read_template_header()
-
-    year_val = str(batch) if batch else hdr["year"].split(":")[-1].strip()
     sem_text = year_sem_label(semester_num)
 
     # Column widths from template (exact values)
@@ -593,8 +591,8 @@ def generate_viva_attend_sheet(
     # Row 5: title (bold, underlined — matches internal marks)
     _fw(ws_m, 5, lc_m, "Practical Assessment - Marks Ledger",
         Font(bold=True, size=13, name="Calibri", underline="single"), _AC, 20)
-    # Row 6: academic year
-    _fw(ws_m, 6, lc_m, year_val, Font(size=10, name="Calibri"), _AC, 15)
+    # Row 6: academic year — same source as Internal Evaluation - Marks Ledger
+    _fw(ws_m, 6, lc_m, hdr["year"], Font(size=10, name="Calibri"), _AC, 15)
 
     # Rows 7-8: campus/code and subject — matches internal marks generator
     ws_m.merge_cells("A7:C7"); ws_m.merge_cells("D7:F7")
@@ -724,7 +722,7 @@ def generate_viva_attend_sheet(
          Font(bold=True, size=11, name="Calibri"), _AC, 16)
     _afw(5, "Practical Assessment - Attendance Sheet",
          Font(bold=True, size=13, name="Calibri", underline="single"), _AC, 20)
-    _afw(6, year_val, Font(size=10, name="Calibri"), _AC, 15)
+    _afw(6, hdr["year"], Font(size=10, name="Calibri"), _AC, 15)
 
     # Rows 7-8: campus/code and subject — matches internal marks generator
     ws_a.merge_cells("A7:B7"); ws_a.merge_cells("C7:D7")

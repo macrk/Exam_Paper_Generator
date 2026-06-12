@@ -1,0 +1,2747 @@
+
+                    <div class="row"><div class="col-xs-3 text-left info-left"><br>  </div><div class="col-xs-6 text-center"><b>&nbsp;Universal College Pvt.Ltd</b><br><b>&nbsp;Maitidevi, Kathmandu</h4> Student's Attendance Report  </div><div class="col-xs-3 text-right"></div></div><br><table border='1'></table>
+<div class="table-scroll-container"><table border='1'><thead>
+<tr>
+<th> S.N </th>
+<th>Student Name</th>
+<th>Registration No.</th>
+<th>School ID</th>
+<th>CRN</th>
+<th>Subject</th>
+<th>2083/02/18</th>
+<th>2083/02/19</th>
+<th>2083/02/20</th>
+<th>2083/02/21</th>
+<th>2083/02/22</th>
+<th>2083/02/25</th>
+<th>2083/02/26</th>
+<th>2083/02/27</th>
+<th>2083/02/28</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Aakriti Shrestha 8250009</td>
+<td></td>
+<td>8250009</td>
+<td>8</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Aakriti Shrestha 8250009</td>
+<td></td>
+<td>8250009</td>
+<td>8</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Aakriti Shrestha 8250009</td>
+<td></td>
+<td>8250009</td>
+<td>8</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Aakriti Shrestha 8250009</td>
+<td></td>
+<td>8250009</td>
+<td>8</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Aakriti Shrestha 8250009</td>
+<td></td>
+<td>8250009</td>
+<td>8</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Aayushka Shrestha 8250010</td>
+<td></td>
+<td>8250010</td>
+<td>9</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Aayushka Shrestha 8250010</td>
+<td></td>
+<td>8250010</td>
+<td>9</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Aayushka Shrestha 8250010</td>
+<td></td>
+<td>8250010</td>
+<td>9</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Aayushka Shrestha 8250010</td>
+<td></td>
+<td>8250010</td>
+<td>9</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Aayushka Shrestha 8250010</td>
+<td></td>
+<td>8250010</td>
+<td>9</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Abhishek Shrestha 8250029</td>
+<td></td>
+<td>8250029</td>
+<td>28</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Abhishek Shrestha 8250029</td>
+<td></td>
+<td>8250029</td>
+<td>28</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Abhishek Shrestha 8250029</td>
+<td></td>
+<td>8250029</td>
+<td>28</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Abhishek Shrestha 8250029</td>
+<td></td>
+<td>8250029</td>
+<td>28</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Abhishek Shrestha 8250029</td>
+<td></td>
+<td>8250029</td>
+<td>28</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Anish Tamrakar 8250005</td>
+<td></td>
+<td>8250005</td>
+<td>4</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Anish Tamrakar 8250005</td>
+<td></td>
+<td>8250005</td>
+<td>4</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Anish Tamrakar 8250005</td>
+<td></td>
+<td>8250005</td>
+<td>4</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Anish Tamrakar 8250005</td>
+<td></td>
+<td>8250005</td>
+<td>4</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Anish Tamrakar 8250005</td>
+<td></td>
+<td>8250005</td>
+<td>4</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Anurodh Khatiwada 8250014</td>
+<td></td>
+<td>8250014</td>
+<td>13</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Anurodh Khatiwada 8250014</td>
+<td></td>
+<td>8250014</td>
+<td>13</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Anurodh Khatiwada 8250014</td>
+<td></td>
+<td>8250014</td>
+<td>13</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Anurodh Khatiwada 8250014</td>
+<td></td>
+<td>8250014</td>
+<td>13</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Anurodh Khatiwada 8250014</td>
+<td></td>
+<td>8250014</td>
+<td>13</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Bibek Bardewa 8250034</td>
+<td></td>
+<td>8250034</td>
+<td>33</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Bibek Bardewa 8250034</td>
+<td></td>
+<td>8250034</td>
+<td>33</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Bibek Bardewa 8250034</td>
+<td></td>
+<td>8250034</td>
+<td>33</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Bibek Bardewa 8250034</td>
+<td></td>
+<td>8250034</td>
+<td>33</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Bibek Bardewa 8250034</td>
+<td></td>
+<td>8250034</td>
+<td>33</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Denish Joshi 8250013</td>
+<td></td>
+<td>8250013</td>
+<td>12</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Denish Joshi 8250013</td>
+<td></td>
+<td>8250013</td>
+<td>12</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Denish Joshi 8250013</td>
+<td></td>
+<td>8250013</td>
+<td>12</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Denish Joshi 8250013</td>
+<td></td>
+<td>8250013</td>
+<td>12</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Denish Joshi 8250013</td>
+<td></td>
+<td>8250013</td>
+<td>12</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Hridesh Ghimire 8250021</td>
+<td></td>
+<td>8250021</td>
+<td>20</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Hridesh Ghimire 8250021</td>
+<td></td>
+<td>8250021</td>
+<td>20</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Hridesh Ghimire 8250021</td>
+<td></td>
+<td>8250021</td>
+<td>20</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Hridesh Ghimire 8250021</td>
+<td></td>
+<td>8250021</td>
+<td>20</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Hridesh Ghimire 8250021</td>
+<td></td>
+<td>8250021</td>
+<td>20</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Jastin Oli 8250017</td>
+<td></td>
+<td>8250017</td>
+<td>16</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Jastin Oli 8250017</td>
+<td></td>
+<td>8250017</td>
+<td>16</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Jastin Oli 8250017</td>
+<td></td>
+<td>8250017</td>
+<td>16</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Jastin Oli 8250017</td>
+<td></td>
+<td>8250017</td>
+<td>16</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Jastin Oli 8250017</td>
+<td></td>
+<td>8250017</td>
+<td>16</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Jonisha KC 8250020</td>
+<td></td>
+<td>8250020</td>
+<td>19</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Jonisha KC 8250020</td>
+<td></td>
+<td>8250020</td>
+<td>19</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>48</td>
+<td>Jonisha KC 8250020</td>
+<td></td>
+<td>8250020</td>
+<td>19</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Jonisha KC 8250020</td>
+<td></td>
+<td>8250020</td>
+<td>19</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Jonisha KC 8250020</td>
+<td></td>
+<td>8250020</td>
+<td>19</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>51</td>
+<td>Krishneha Chapagain 8250007</td>
+<td></td>
+<td>8250007</td>
+<td>6</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Krishneha Chapagain 8250007</td>
+<td></td>
+<td>8250007</td>
+<td>6</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Krishneha Chapagain 8250007</td>
+<td></td>
+<td>8250007</td>
+<td>6</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>54</td>
+<td>Krishneha Chapagain 8250007</td>
+<td></td>
+<td>8250007</td>
+<td>6</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Krishneha Chapagain 8250007</td>
+<td></td>
+<td>8250007</td>
+<td>6</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Lucky Mittal 8250019</td>
+<td></td>
+<td>8250019</td>
+<td>18</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>57</td>
+<td>Lucky Mittal 8250019</td>
+<td></td>
+<td>8250019</td>
+<td>18</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Lucky Mittal 8250019</td>
+<td></td>
+<td>8250019</td>
+<td>18</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Lucky Mittal 8250019</td>
+<td></td>
+<td>8250019</td>
+<td>18</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Lucky Mittal 8250019</td>
+<td></td>
+<td>8250019</td>
+<td>18</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>61</td>
+<td>Mahesh Barsila 8250004</td>
+<td></td>
+<td>8250004</td>
+<td>4</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>62</td>
+<td>Mahesh Barsila 8250004</td>
+<td></td>
+<td>8250004</td>
+<td>4</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>63</td>
+<td>Mahesh Barsila 8250004</td>
+<td></td>
+<td>8250004</td>
+<td>4</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>64</td>
+<td>Mahesh Barsila 8250004</td>
+<td></td>
+<td>8250004</td>
+<td>4</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>65</td>
+<td>Mahesh Barsila 8250004</td>
+<td></td>
+<td>8250004</td>
+<td>4</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>66</td>
+<td>Nikksha Rai 8250030</td>
+<td></td>
+<td>8250030</td>
+<td>29</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>67</td>
+<td>Nikksha Rai 8250030</td>
+<td></td>
+<td>8250030</td>
+<td>29</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>68</td>
+<td>Nikksha Rai 8250030</td>
+<td></td>
+<td>8250030</td>
+<td>29</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>69</td>
+<td>Nikksha Rai 8250030</td>
+<td></td>
+<td>8250030</td>
+<td>29</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>70</td>
+<td>Nikksha Rai 8250030</td>
+<td></td>
+<td>8250030</td>
+<td>29</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>71</td>
+<td>Nitesh Gautam 8250011</td>
+<td></td>
+<td>8250011</td>
+<td>10</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>72</td>
+<td>Nitesh Gautam 8250011</td>
+<td></td>
+<td>8250011</td>
+<td>10</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>73</td>
+<td>Nitesh Gautam 8250011</td>
+<td></td>
+<td>8250011</td>
+<td>10</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>74</td>
+<td>Nitesh Gautam 8250011</td>
+<td></td>
+<td>8250011</td>
+<td>10</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>75</td>
+<td>Nitesh Gautam 8250011</td>
+<td></td>
+<td>8250011</td>
+<td>10</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>76</td>
+<td>Palsang Lama 8250008</td>
+<td></td>
+<td>8250008</td>
+<td>7</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>77</td>
+<td>Palsang Lama 8250008</td>
+<td></td>
+<td>8250008</td>
+<td>7</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>78</td>
+<td>Palsang Lama 8250008</td>
+<td></td>
+<td>8250008</td>
+<td>7</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Palsang Lama 8250008</td>
+<td></td>
+<td>8250008</td>
+<td>7</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>80</td>
+<td>Palsang Lama 8250008</td>
+<td></td>
+<td>8250008</td>
+<td>7</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>81</td>
+<td>Pema Dhundrul Thapa(SF) 8250025</td>
+<td></td>
+<td>8250025</td>
+<td>24</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>82</td>
+<td>Pema Dhundrul Thapa(SF) 8250025</td>
+<td></td>
+<td>8250025</td>
+<td>24</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>83</td>
+<td>Pema Dhundrul Thapa(SF) 8250025</td>
+<td></td>
+<td>8250025</td>
+<td>24</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>84</td>
+<td>Pema Dhundrul Thapa(SF) 8250025</td>
+<td></td>
+<td>8250025</td>
+<td>24</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>85</td>
+<td>Pema Dhundrul Thapa(SF) 8250025</td>
+<td></td>
+<td>8250025</td>
+<td>24</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>86</td>
+<td>Pranit Maharjan 8250018</td>
+<td></td>
+<td>8250018</td>
+<td>17</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>87</td>
+<td>Pranit Maharjan 8250018</td>
+<td></td>
+<td>8250018</td>
+<td>17</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>88</td>
+<td>Pranit Maharjan 8250018</td>
+<td></td>
+<td>8250018</td>
+<td>17</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>89</td>
+<td>Pranit Maharjan 8250018</td>
+<td></td>
+<td>8250018</td>
+<td>17</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>90</td>
+<td>Pranit Maharjan 8250018</td>
+<td></td>
+<td>8250018</td>
+<td>17</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>91</td>
+<td>Prashant Pokharel 8250023</td>
+<td></td>
+<td>8250023</td>
+<td>22</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>92</td>
+<td>Prashant Pokharel 8250023</td>
+<td></td>
+<td>8250023</td>
+<td>22</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>93</td>
+<td>Prashant Pokharel 8250023</td>
+<td></td>
+<td>8250023</td>
+<td>22</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>94</td>
+<td>Prashant Pokharel 8250023</td>
+<td></td>
+<td>8250023</td>
+<td>22</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>95</td>
+<td>Prashant Pokharel 8250023</td>
+<td></td>
+<td>8250023</td>
+<td>22</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>96</td>
+<td>Priyanshu Shah 8250036</td>
+<td></td>
+<td>8250036</td>
+<td>35</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>97</td>
+<td>Priyanshu Shah 8250036</td>
+<td></td>
+<td>8250036</td>
+<td>35</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>98</td>
+<td>Priyanshu Shah 8250036</td>
+<td></td>
+<td>8250036</td>
+<td>35</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>99</td>
+<td>Priyanshu Shah 8250036</td>
+<td></td>
+<td>8250036</td>
+<td>35</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Priyanshu Shah 8250036</td>
+<td></td>
+<td>8250036</td>
+<td>35</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>101</td>
+<td>Rabin Shrestha 8250027</td>
+<td></td>
+<td>8250027</td>
+<td>26</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Rabin Shrestha 8250027</td>
+<td></td>
+<td>8250027</td>
+<td>26</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>103</td>
+<td>Rabin Shrestha 8250027</td>
+<td></td>
+<td>8250027</td>
+<td>26</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>104</td>
+<td>Rabin Shrestha 8250027</td>
+<td></td>
+<td>8250027</td>
+<td>26</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>105</td>
+<td>Rabin Shrestha 8250027</td>
+<td></td>
+<td>8250027</td>
+<td>26</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>106</td>
+<td>Rinku Thakur 8250015</td>
+<td></td>
+<td>8250015</td>
+<td>14</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>107</td>
+<td>Rinku Thakur 8250015</td>
+<td></td>
+<td>8250015</td>
+<td>14</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>108</td>
+<td>Rinku Thakur 8250015</td>
+<td></td>
+<td>8250015</td>
+<td>14</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>109</td>
+<td>Rinku Thakur 8250015</td>
+<td></td>
+<td>8250015</td>
+<td>14</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>110</td>
+<td>Rinku Thakur 8250015</td>
+<td></td>
+<td>8250015</td>
+<td>14</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>111</td>
+<td>Rohit Neupane 8250026</td>
+<td></td>
+<td>8250026</td>
+<td>25</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+</tr>
+<tr>
+<td>112</td>
+<td>Rohit Neupane 8250026</td>
+<td></td>
+<td>8250026</td>
+<td>25</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+</tr>
+<tr>
+<td>113</td>
+<td>Rohit Neupane 8250026</td>
+<td></td>
+<td>8250026</td>
+<td>25</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>114</td>
+<td>Rohit Neupane 8250026</td>
+<td></td>
+<td>8250026</td>
+<td>25</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>115</td>
+<td>Rohit Neupane 8250026</td>
+<td></td>
+<td>8250026</td>
+<td>25</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>116</td>
+<td>Sabin Jargha 8250012</td>
+<td></td>
+<td>8250012</td>
+<td>11</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>117</td>
+<td>Sabin Jargha 8250012</td>
+<td></td>
+<td>8250012</td>
+<td>11</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>118</td>
+<td>Sabin Jargha 8250012</td>
+<td></td>
+<td>8250012</td>
+<td>11</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>119</td>
+<td>Sabin Jargha 8250012</td>
+<td></td>
+<td>8250012</td>
+<td>11</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>120</td>
+<td>Sabin Jargha 8250012</td>
+<td></td>
+<td>8250012</td>
+<td>11</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>121</td>
+<td>Sacheen Banjade 8250016</td>
+<td></td>
+<td>8250016</td>
+<td>15</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>122</td>
+<td>Sacheen Banjade 8250016</td>
+<td></td>
+<td>8250016</td>
+<td>15</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>123</td>
+<td>Sacheen Banjade 8250016</td>
+<td></td>
+<td>8250016</td>
+<td>15</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>124</td>
+<td>Sacheen Banjade 8250016</td>
+<td></td>
+<td>8250016</td>
+<td>15</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>125</td>
+<td>Sacheen Banjade 8250016</td>
+<td></td>
+<td>8250016</td>
+<td>15</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>126</td>
+<td>Safina Pradhan 8250001</td>
+<td></td>
+<td>8250001</td>
+<td>1</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>127</td>
+<td>Safina Pradhan 8250001</td>
+<td></td>
+<td>8250001</td>
+<td>1</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>128</td>
+<td>Safina Pradhan 8250001</td>
+<td></td>
+<td>8250001</td>
+<td>1</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>129</td>
+<td>Safina Pradhan 8250001</td>
+<td></td>
+<td>8250001</td>
+<td>1</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>130</td>
+<td>Safina Pradhan 8250001</td>
+<td></td>
+<td>8250001</td>
+<td>1</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>131</td>
+<td>Sambidhan Dhungana 8250022</td>
+<td></td>
+<td>8250022</td>
+<td>21</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>132</td>
+<td>Sambidhan Dhungana 8250022</td>
+<td></td>
+<td>8250022</td>
+<td>21</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>133</td>
+<td>Sambidhan Dhungana 8250022</td>
+<td></td>
+<td>8250022</td>
+<td>21</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>134</td>
+<td>Sambidhan Dhungana 8250022</td>
+<td></td>
+<td>8250022</td>
+<td>21</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>135</td>
+<td>Sambidhan Dhungana 8250022</td>
+<td></td>
+<td>8250022</td>
+<td>21</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>136</td>
+<td>Samrat Jha 8250024</td>
+<td></td>
+<td>8250024</td>
+<td>23</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>137</td>
+<td>Samrat Jha 8250024</td>
+<td></td>
+<td>8250024</td>
+<td>23</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>138</td>
+<td>Samrat Jha 8250024</td>
+<td></td>
+<td>8250024</td>
+<td>23</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>139</td>
+<td>Samrat Jha 8250024</td>
+<td></td>
+<td>8250024</td>
+<td>23</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>140</td>
+<td>Samrat Jha 8250024</td>
+<td></td>
+<td>8250024</td>
+<td>23</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>141</td>
+<td>Sujal Thapa 8250028</td>
+<td></td>
+<td>8250028</td>
+<td>27</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>142</td>
+<td>Sujal Thapa 8250028</td>
+<td></td>
+<td>8250028</td>
+<td>27</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>143</td>
+<td>Sujal Thapa 8250028</td>
+<td></td>
+<td>8250028</td>
+<td>27</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>144</td>
+<td>Sujal Thapa 8250028</td>
+<td></td>
+<td>8250028</td>
+<td>27</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>145</td>
+<td>Sujal Thapa 8250028</td>
+<td></td>
+<td>8250028</td>
+<td>27</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>146</td>
+<td>Sumit Kumar Chaudhary 8250006</td>
+<td></td>
+<td>8250006</td>
+<td>5</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>147</td>
+<td>Sumit Kumar Chaudhary 8250006</td>
+<td></td>
+<td>8250006</td>
+<td>5</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>148</td>
+<td>Sumit Kumar Chaudhary 8250006</td>
+<td></td>
+<td>8250006</td>
+<td>5</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>149</td>
+<td>Sumit Kumar Chaudhary 8250006</td>
+<td></td>
+<td>8250006</td>
+<td>5</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>150</td>
+<td>Sumit Kumar Chaudhary 8250006</td>
+<td></td>
+<td>8250006</td>
+<td>5</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>151</td>
+<td>Sushant Khadka 8250002</td>
+<td></td>
+<td>8250002</td>
+<td>2</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>152</td>
+<td>Sushant Khadka 8250002</td>
+<td></td>
+<td>8250002</td>
+<td>2</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>153</td>
+<td>Sushant Khadka 8250002</td>
+<td></td>
+<td>8250002</td>
+<td>2</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>154</td>
+<td>Sushant Khadka 8250002</td>
+<td></td>
+<td>8250002</td>
+<td>2</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>155</td>
+<td>Sushant Khadka 8250002</td>
+<td></td>
+<td>8250002</td>
+<td>2</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>156</td>
+<td>Yogesh Joshi 8250033</td>
+<td></td>
+<td>8250033</td>
+<td>32</td>
+<td>Discrete Structure</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>157</td>
+<td>Yogesh Joshi 8250033</td>
+<td></td>
+<td>8250033</td>
+<td>32</td>
+<td>Mathematics II</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>158</td>
+<td>Yogesh Joshi 8250033</td>
+<td></td>
+<td>8250033</td>
+<td>32</td>
+<td>Microprocessor and Computer Architecture</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>159</td>
+<td>Yogesh Joshi 8250033</td>
+<td></td>
+<td>8250033</td>
+<td>32</td>
+<td>Principles of Management</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>160</td>
+<td>Yogesh Joshi 8250033</td>
+<td></td>
+<td>8250033</td>
+<td>32</td>
+<td>UX/UI Design</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+                

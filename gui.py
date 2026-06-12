@@ -3,17 +3,19 @@ gui.py - Main application GUI built with CustomTkinter
 """
 import logging
 import os
+import shutil
 import threading
 import tkinter as tk
+from datetime import datetime
 from tkinter import ttk, filedialog, messagebox
 from typing import List, Dict, Optional, Any
 import customtkinter as ctk
 
 logger = logging.getLogger(__name__)
 
+import attendance_engine as ae
 import database as db
 import excel_import as ei
-import template_engine as te
 import student_manager as sm
 import marks_engine as me
 import marks_import as mi
@@ -412,70 +414,297 @@ class DashboardPanel(ctk.CTkFrame):
     def __init__(self, master, app, **kw):
         super().__init__(master, fg_color="transparent", **kw)
         self._app = app
+        self._att_data: Dict[int, Dict] = {}
+        self._att_sem: Optional[int] = None
+        self._att_threshold: float = 80.0
         self._build()
 
     def _build(self) -> None:
-        SectionTitle(self, "Dashboard").pack(anchor="w", padx=4, pady=(0, 16))
-        stats_row = ctk.CTkFrame(self, fg_color="transparent")
-        stats_row.pack(fill="x", pady=(0, 20))
-        stats_row.grid_columnconfigure((0, 1, 2, 3), weight=1)
+        SectionTitle(self, "Dashboard").pack(anchor="w", padx=4, pady=(0, 8))
+        self._build_attendance_section()
 
-        self._stat_cards: Dict[str, ctk.CTkLabel] = {}
-        for col, (label, key, icon, color) in enumerate([
-            ("Total Students", "students", "👥", COLOR_ACCENT),
-            ("Templates",      "templates", "📄", COLOR_ACCENT2),
-            ("Generated Docs", "generated", "✅", COLOR_WARNING),
-            ("Output Folder",  "output",    "📁", COLOR_DANGER),
-        ]):
-            card = CardFrame(stats_row)
-            card.grid(row=0, column=col, padx=8, sticky="nsew")
-            ctk.CTkLabel(card, text=icon, font=("Segoe UI", 28),
-                         text_color=color).pack(pady=(14, 2))
-            val = ctk.CTkLabel(card, text="–", font=("Segoe UI", 26, "bold"),
-                               text_color=color)
-            val.pack()
-            ctk.CTkLabel(card, text=label, font=FONT_SMALL,
-                         text_color=COLOR_SUBTEXT).pack(pady=(2, 14))
-            self._stat_cards[key] = val
+    # ── Students Attendance dashboard ─────────────────────────────────────
 
-        # Quick actions
-        ctk.CTkLabel(self, text="Quick Actions", font=FONT_SUBHEAD,
-                     text_color=COLOR_TEXT).pack(anchor="w", padx=4, pady=(0, 10))
-        qa = ctk.CTkFrame(self, fg_color="transparent")
-        qa.pack(fill="x")
+    def _build_attendance_section(self) -> None:
+        hdr = ctk.CTkFrame(self, fg_color="transparent")
+        hdr.pack(fill="x", pady=(18, 6))
+        ctk.CTkLabel(hdr, text="Students Attendance", font=FONT_SUBHEAD,
+                     text_color=COLOR_TEXT).pack(side="left", padx=4)
 
-        actions = [
-            ("Import Excel",     "📥", COLOR_ACCENT,  self._app.import_excel),
-            ("Manage Students",  "👤", COLOR_ACCENT2, lambda: self._app.nav("students")),
-            ("Generate Document","📝", COLOR_WARNING,  lambda: self._app.nav("generate")),
-            ("Open Output Folder","📂",COLOR_DANGER,   lambda: open_folder(OUTPUT_DIR)),
+        self._att_sem_btn = ctk.CTkSegmentedButton(
+            hdr, values=["—"], command=self._on_att_sem,
+            font=FONT_BODY, height=28,
+            selected_color=COLOR_ACCENT, selected_hover_color="#3a75e0",
+            unselected_color=COLOR_CARD, unselected_hover_color=COLOR_HOVER,
+        )
+        self._att_sem_btn.pack(side="left", padx=14)
+
+        IconButton(hdr, text="Import Attendance", icon="📥",
+                   fg_color=COLOR_ACCENT2, hover_color="#2db38a",
+                   width=170, height=30,
+                   command=self._import_attendance).pack(side="left", padx=4)
+
+        self._att_updated_lbl = ctk.CTkLabel(hdr, text="", font=FONT_SMALL,
+                                             text_color=COLOR_SUBTEXT)
+        self._att_updated_lbl.pack(side="right", padx=4)
+
+        self._att_thresh_var = ctk.StringVar(value="80")
+        ctk.CTkEntry(hdr, textvariable=self._att_thresh_var,
+                     width=48, height=26, font=FONT_BODY,
+                     fg_color=COLOR_ENTRY_BG, border_color=COLOR_BORDER,
+                     justify="center").pack(side="right", padx=(2, 14))
+        ctk.CTkLabel(hdr, text="Threshold %", font=FONT_SMALL,
+                     text_color=COLOR_SUBTEXT).pack(side="right", padx=2)
+        self._att_thresh_var.trace_add("write", self._on_att_threshold)
+
+        card = CardFrame(self)
+        card.pack(fill="both", expand=True)
+        card.grid_columnconfigure(0, weight=2, uniform="att")
+        card.grid_columnconfigure(1, weight=3, uniform="att")
+        card.grid_rowconfigure(2, weight=1)
+
+        # Overview strip (spans both columns)
+        self._att_overview = ctk.CTkFrame(card, fg_color="transparent")
+        self._att_overview.grid(row=0, column=0, columnspan=2, sticky="ew",
+                                padx=12, pady=(12, 4))
+
+        ctk.CTkLabel(card, text="Subject-wise average", font=FONT_SMALL,
+                     text_color=COLOR_SUBTEXT, anchor="w").grid(
+            row=1, column=0, sticky="w", padx=(18, 6), pady=(6, 0))
+        self._att_low_title = ctk.CTkLabel(card, text="Low attendance",
+                                           font=FONT_SMALL,
+                                           text_color=COLOR_SUBTEXT, anchor="w")
+        self._att_low_title.grid(row=1, column=1, sticky="w", padx=(12, 18), pady=(6, 0))
+
+        self._att_subj_frame = ctk.CTkScrollableFrame(
+            card, fg_color="transparent",
+            scrollbar_button_color=COLOR_BORDER,
+            scrollbar_button_hover_color=COLOR_HOVER,
+        )
+        self._att_subj_frame.grid(row=2, column=0, sticky="nsew",
+                                  padx=(12, 6), pady=(2, 12))
+
+        self._att_low_frame = ctk.CTkFrame(card, fg_color="transparent")
+        self._att_low_frame.grid(row=2, column=1, sticky="nsew",
+                                 padx=(6, 12), pady=(2, 12))
+
+        style = ttk.Style()
+        style.configure("Att.Treeview",
+                        background=COLOR_ROW_ODD, foreground=COLOR_TEXT,
+                        fieldbackground=COLOR_ROW_ODD, rowheight=26,
+                        font=FONT_SMALL, borderwidth=0)
+        style.configure("Att.Treeview.Heading",
+                        background=COLOR_SIDEBAR, foreground=COLOR_SUBTEXT,
+                        font=("Segoe UI", 9, "bold"), relief="flat")
+        style.map("Att.Treeview",
+                  background=[("selected", COLOR_ROW_SEL)],
+                  foreground=[("selected", "white")])
+
+    def _import_attendance(self) -> None:
+        """Copy daily attendance export(s) into the data folder and reload."""
+        paths = filedialog.askopenfilenames(
+            title="Select Attendance Export(s)",
+            filetypes=[("Attendance exports", "*.xls"), ("All files", "*.*")],
+        )
+        if not paths:
+            return
+        imported, errors = [], []
+        for src in paths:
+            fn = os.path.basename(src)
+            if not fn.lower().endswith("_atten.xls"):
+                errors.append(f"{fn}: name must end with '_Atten.xls' "
+                              f"(e.g. BCA_2nd_Atten.xls)")
+                continue
+            if ae._SEM_RE.search(fn) is None:
+                errors.append(f"{fn}: cannot infer semester from name — "
+                              f"rename like 'BCA_2nd_Atten.xls'")
+                continue
+            try:
+                ae.load_semester(src)   # validate layout before copying
+            except Exception as exc:
+                errors.append(f"{fn}: not a valid attendance export ({exc})")
+                continue
+            try:
+                shutil.copy2(src, os.path.join(DATA_DIR, fn))
+                imported.append(fn)
+            except Exception as exc:
+                errors.append(f"{fn}: copy failed ({exc})")
+
+        if imported:
+            self.refresh()
+        if errors:
+            kind = "warning" if imported else "error"
+            self._app.notify(
+                f"Imported {len(imported)} file(s). {errors[0]}", kind)
+        else:
+            self._app.notify(
+                f"Imported {len(imported)} attendance file(s): "
+                f"{', '.join(imported)}", "success")
+
+    def _on_att_sem(self, value: str) -> None:
+        try:
+            self._att_sem = int(str(value).split()[-1])
+        except (ValueError, IndexError):
+            return
+        self._render_attendance()
+
+    def _on_att_threshold(self, *_args) -> None:
+        try:
+            thr = float(self._att_thresh_var.get())
+        except ValueError:
+            return
+        if 0 <= thr <= 100:
+            self._att_threshold = thr
+            self._render_attendance()
+
+    def _refresh_attendance(self) -> None:
+        self._att_data = ae.load_all()
+        sems = sorted(self._att_data.keys())
+        if not sems:
+            self._att_sem = None
+            self._att_sem_btn.configure(values=["—"])
+            self._att_updated_lbl.configure(
+                text="No attendance files (*_Atten.xls) found in data folder.")
+            for holder in (self._att_overview, self._att_subj_frame,
+                           self._att_low_frame):
+                for w in holder.winfo_children():
+                    w.destroy()
+            self._att_low_title.configure(text="Low attendance")
+            return
+        labels = [f"Sem {n}" for n in sems]
+        self._att_sem_btn.configure(values=labels)
+        if self._att_sem not in self._att_data:
+            self._att_sem = sems[0]
+        self._att_sem_btn.set(f"Sem {self._att_sem}")
+        self._render_attendance()
+
+    @staticmethod
+    def _att_pct_color(pct: Optional[float], thr: float) -> str:
+        if pct is None:
+            return COLOR_SUBTEXT
+        if pct >= thr:
+            return COLOR_ACCENT2
+        if pct >= thr - 15:
+            return COLOR_WARNING
+        return COLOR_DANGER
+
+    def _render_attendance(self) -> None:
+        data = self._att_data.get(self._att_sem)
+        if not data:
+            return
+        thr      = self._att_threshold
+        students = data["students"]
+        subjects = data["subjects"]
+
+        pcts = [s["pct"] for s in students if s["pct"] is not None]
+        avg  = round(sum(pcts) / len(pcts), 1) if pcts else 0.0
+        low  = [s for s in students if s["pct"] is not None and s["pct"] < thr]
+
+        updated = datetime.fromtimestamp(data["mtime"]).strftime("%Y-%m-%d %H:%M")
+        self._att_updated_lbl.configure(
+            text=f"Last class: {data['last_date']} (B.S.)  ·  file updated {updated}")
+
+        # ── Overview cards ────────────────────────────────────────────────
+        for w in self._att_overview.winfo_children():
+            w.destroy()
+        cards = [
+            ("Average attendance", f"{avg}%", self._att_pct_color(avg, thr)),
+            ("Students",           str(len(students)), COLOR_ACCENT),
+            (f"Below {thr:g}%",    str(len(low)),
+             COLOR_DANGER if low else COLOR_ACCENT2),
+            ("Class days",         str(data["class_days"]), COLOR_ACCENT),
+            ("Subjects",           str(len(subjects)), COLOR_ACCENT),
         ]
-        for i, (label, icon, color, cmd) in enumerate(actions):
-            b = IconButton(qa, text=label, icon=icon,
-                           fg_color=color, hover_color=color,
-                           font=("Segoe UI", 12, "bold"),
-                           width=200, height=50,
-                           command=cmd)
-            b.grid(row=0, column=i, padx=8, pady=4)
-            qa.grid_columnconfigure(i, weight=1)
+        for i, (label, value, color) in enumerate(cards):
+            cell = ctk.CTkFrame(self._att_overview, fg_color=COLOR_ENTRY_BG,
+                                corner_radius=8)
+            cell.grid(row=0, column=i, padx=4, sticky="ew")
+            self._att_overview.grid_columnconfigure(i, weight=1)
+            ctk.CTkLabel(cell, text=value, font=("Segoe UI", 17, "bold"),
+                         text_color=color).pack(pady=(7, 0))
+            ctk.CTkLabel(cell, text=label, font=FONT_SMALL,
+                         text_color=COLOR_SUBTEXT).pack(pady=(0, 7))
+
+        # ── Subject-wise breakdown ────────────────────────────────────────
+        for w in self._att_subj_frame.winfo_children():
+            w.destroy()
+        for srow in subjects:
+            pct   = srow["pct"]
+            color = self._att_pct_color(pct, thr)
+            block = ctk.CTkFrame(self._att_subj_frame, fg_color="transparent")
+            block.pack(fill="x", pady=(2, 6))
+            top = ctk.CTkFrame(block, fg_color="transparent")
+            top.pack(fill="x")
+            ctk.CTkLabel(top, text=truncate(srow["subject"], 34), font=FONT_BODY,
+                         text_color=COLOR_TEXT, anchor="w").pack(side="left")
+            ctk.CTkLabel(top, text=f"{pct:g}%" if pct is not None else "—",
+                         font=("Segoe UI", 11, "bold"),
+                         text_color=color).pack(side="right")
+            bar = ctk.CTkProgressBar(block, height=8, corner_radius=4,
+                                     fg_color=COLOR_ENTRY_BG,
+                                     progress_color=color)
+            bar.pack(fill="x", pady=(2, 0))
+            bar.set((pct or 0) / 100.0)
+            ctk.CTkLabel(block,
+                         text=f"{srow['present']} present / {srow['held']} marked"
+                              f"  ·  {srow['days']} class day(s)",
+                         font=FONT_SMALL, text_color=COLOR_SUBTEXT,
+                         anchor="w").pack(fill="x")
+
+        # ── Low-attendance student list ───────────────────────────────────
+        self._att_low_title.configure(
+            text=f"Low attendance — {len(low)} of {len(students)} "
+                 f"student(s) below {thr:g}%")
+        for w in self._att_low_frame.winfo_children():
+            w.destroy()
+        if not low:
+            ctk.CTkLabel(self._att_low_frame,
+                         text=f"🎉  No students below {thr:g}%.",
+                         font=FONT_BODY, text_color=COLOR_ACCENT2).pack(pady=24)
+            return
+
+        subj_names = [s["subject"] for s in subjects]
+        cols = ["name", "sid", "overall"] + [f"s{i}" for i in range(len(subj_names))]
+        tree = ttk.Treeview(self._att_low_frame, columns=cols, show="headings",
+                            style="Att.Treeview", selectmode="none")
+        tree.heading("name", text="Student")
+        tree.column("name", width=160, minwidth=120, anchor="w")
+        tree.heading("sid", text="ID")
+        tree.column("sid", width=70, minwidth=60, anchor="w")
+        tree.heading("overall", text="Overall")
+        tree.column("overall", width=64, minwidth=56, anchor="center")
+        for i, sname in enumerate(subj_names):
+            tree.heading(f"s{i}", text=truncate(sname, 14))
+            tree.column(f"s{i}", width=84, minwidth=60, anchor="center")
+
+        def fmt(p):
+            return f"{p:g}%" if p is not None else "—"
+
+        for s in low:
+            per_subj = [fmt(s["subjects"].get(n)) for n in subj_names]
+            tag = "crit" if s["pct"] < thr - 15 else "warn"
+            tree.insert("", "end",
+                        values=[s["name"], s["school_id"], fmt(s["pct"]), *per_subj],
+                        tags=(tag,))
+        tree.tag_configure("crit", foreground=COLOR_DANGER)
+        tree.tag_configure("warn", foreground=COLOR_WARNING)
+
+        vsb = ttk.Scrollbar(self._att_low_frame, orient="vertical",
+                            command=tree.yview)
+        hsb = ttk.Scrollbar(self._att_low_frame, orient="horizontal",
+                            command=tree.xview)
+        tree.configure(yscrollcommand=vsb.set, xscrollcommand=hsb.set)
+        tree.grid(row=0, column=0, sticky="nsew")
+        vsb.grid(row=0, column=1, sticky="ns")
+        hsb.grid(row=1, column=0, sticky="ew")
+        self._att_low_frame.grid_rowconfigure(0, weight=1)
+        self._att_low_frame.grid_columnconfigure(0, weight=1)
 
     def refresh(self) -> None:
         try:
-            self._stat_cards["students"].configure(text=str(db.get_student_count()))
-            templates = te.list_templates()
-            self._stat_cards["templates"].configure(text=str(len(templates)))
-            count = 0
-            for sub in (OUTPUT_STUDENTS_DIR, OUTPUT_MARKS_DIR,
-                        OUTPUT_DOCUMENTS_DIR, OUTPUT_EXAM_DIR):
-                if os.path.isdir(sub):
-                    count += sum(
-                        1 for f in os.listdir(sub)
-                        if f.lower().endswith((".docx", ".xlsx"))
-                    )
-            self._stat_cards["generated"].configure(text=str(count))
-            self._stat_cards["output"].configure(text=OUTPUT_DIR.split(os.sep)[-1])
+            self._refresh_attendance()
         except Exception:
-            pass
+            logger.exception("Attendance dashboard refresh failed")
 
 
 class StudentsPanel(ctk.CTkFrame):
@@ -518,9 +747,10 @@ class StudentsPanel(ctk.CTkFrame):
         tb = CardFrame(self)
         tb.pack(fill="x", pady=(0, 8))
 
-        # Row 1 — record operations  (Add / Edit / Delete / Refresh)
+        # Single row — record operations (Add / Edit / Delete / Refresh)
+        # followed by data operations (Export / Template / Import)
         row1 = ctk.CTkFrame(tb, fg_color="transparent")
-        row1.pack(fill="x", padx=14, pady=(10, 4))
+        row1.pack(fill="x", padx=14, pady=10)
 
         ctk.CTkLabel(row1, text="Records", font=FONT_SMALL,
                      text_color=COLOR_SUBTEXT).pack(side="left", padx=(0, 8))
@@ -533,19 +763,15 @@ class StudentsPanel(ctk.CTkFrame):
         ]:
             self._ghost_btn(row1, text, color, cmd, width=90).pack(side="left", padx=3)
 
-        # Row 2 — data operations  (Export / Template / Import)
-        row2 = ctk.CTkFrame(tb, fg_color="transparent")
-        row2.pack(fill="x", padx=14, pady=(0, 10))
-
-        ctk.CTkLabel(row2, text="Data", font=FONT_SMALL,
-                     text_color=COLOR_SUBTEXT).pack(side="left", padx=(0, 8))
+        ctk.CTkLabel(row1, text="Data", font=FONT_SMALL,
+                     text_color=COLOR_SUBTEXT).pack(side="left", padx=(16, 8))
 
         for text, color, cmd, w in [
             ("↑ Export Filtered",   COLOR_ACCENT2, self._export_filtered,  140),
             ("↓ Download Template", COLOR_ACCENT,  self._export_template,  160),
             ("↥ Import Data",       COLOR_ACCENT2, self._import_data,      120),
         ]:
-            self._ghost_btn(row2, text, color, cmd, width=w).pack(side="left", padx=3)
+            self._ghost_btn(row1, text, color, cmd, width=w).pack(side="left", padx=3)
 
         # ─── Filter card ──────────────────────────────────────────────────
         fc = CardFrame(self)
@@ -866,12 +1092,12 @@ class InternalExamDetailsDialog(ctk.CTkToplevel):
 # ─────────────────────── Marks Ledger Mapping Dialog ───────────────────────
 
 class MarksLedgerMappingDialog(ctk.CTkToplevel):
-    """Map DB mark columns to Mid-Term and Pre-Board ledger columns."""
+    """Collect Full Marks and Pass Marks for Mid-Term and Pre-Board columns."""
 
     def __init__(self, master, course_code: str = "", subject_name: str = ""):
         super().__init__(master)
         self.title("Marks Ledger – Column Mapping")
-        self.geometry("500x440")
+        self.geometry("500x320")
         self.resizable(False, False)
         self.grab_set()
         self.result: Optional[Dict] = None
@@ -889,49 +1115,23 @@ class MarksLedgerMappingDialog(ctk.CTkToplevel):
         form.pack(fill="both", expand=True, padx=20, pady=(0, 10))
         form.grid_columnconfigure(1, weight=1)
 
-        marks_labels = [
-            f"Assignment (max {cfg['assignment']})",
-            f"Attendance (max {cfg['attendance']})",
-            f"Examination (max {cfg['examination']})",
-            f"Total (max {cfg['total']})",
-        ]
-        self._key_map: Dict[str, str] = {
-            marks_labels[0]: "assignment",
-            marks_labels[1]: "attendance",
-            marks_labels[2]: "examination",
-            marks_labels[3]: "total",
-        }
-        blank = "— Leave blank —"
-
         rows_def = [
-            ("Mid-Term · Full Marks",     "_mt_fm",  "entry", str(cfg["total"])),
-            ("Mid-Term · Pass Marks",     "_mt_pm",  "entry", ""),
-            ("Mid-Term · Obtained Marks", "_mt_key", "combo", marks_labels[3]),
-            ("Pre-Board · Full Marks",    "_pb_fm",  "entry", str(cfg["total"])),
-            ("Pre-Board · Pass Marks",    "_pb_pm",  "entry", ""),
-            ("Pre-Board · Obtained Marks","_pb_key", "combo", blank),
+            ("Mid-Term · Full Marks",  "_mt_fm", str(cfg["total"])),
+            ("Mid-Term · Pass Marks",  "_mt_pm", ""),
+            ("Pre-Board · Full Marks", "_pb_fm", str(cfg["total"])),
+            ("Pre-Board · Pass Marks", "_pb_pm", ""),
         ]
-        self._blank_opt = blank
 
-        for i, (label, attr, wtype, default) in enumerate(rows_def):
+        for i, (label, attr, default) in enumerate(rows_def):
             ctk.CTkLabel(form, text=label, font=FONT_BODY,
                          text_color=COLOR_SUBTEXT, anchor="w").grid(
                 row=i, column=0, padx=(14, 8), pady=5, sticky="w")
             var = ctk.StringVar(value=default)
             setattr(self, attr, var)
-            if wtype == "combo":
-                vals = ([blank] + marks_labels if "Pre-Board" in label
-                        else marks_labels)
-                ctk.CTkComboBox(
-                    form, variable=var, values=vals, width=240, font=FONT_BODY,
-                    fg_color=COLOR_ENTRY_BG, button_color=COLOR_ACCENT,
-                    dropdown_fg_color=COLOR_CARD,
-                ).grid(row=i, column=1, padx=(0, 14), pady=5, sticky="ew")
-            else:
-                ctk.CTkEntry(form, textvariable=var, width=240, font=FONT_BODY,
-                             fg_color=COLOR_ENTRY_BG,
-                             border_color=COLOR_BORDER).grid(
-                    row=i, column=1, padx=(0, 14), pady=5, sticky="ew")
+            ctk.CTkEntry(form, textvariable=var, width=240, font=FONT_BODY,
+                         fg_color=COLOR_ENTRY_BG,
+                         border_color=COLOR_BORDER).grid(
+                row=i, column=1, padx=(0, 14), pady=5, sticky="ew")
 
         btn_row = ctk.CTkFrame(self, fg_color="transparent")
         btn_row.pack(pady=10)
@@ -944,16 +1144,11 @@ class MarksLedgerMappingDialog(ctk.CTkToplevel):
                       command=self._save).pack(side="left", padx=8)
 
     def _save(self) -> None:
-        mt_raw = self._mt_key.get()
-        pb_raw = self._pb_key.get()
         self.result = {
-            "midterm_key":   self._key_map.get(mt_raw, "total"),
-            "midterm_fm":    self._mt_fm.get(),
-            "midterm_pm":    self._mt_pm.get(),
-            "preboard_key":  "" if pb_raw == self._blank_opt
-                             else self._key_map.get(pb_raw, ""),
-            "preboard_fm":   self._pb_fm.get(),
-            "preboard_pm":   self._pb_pm.get(),
+            "midterm_fm":  self._mt_fm.get(),
+            "midterm_pm":  self._mt_pm.get(),
+            "preboard_fm": self._pb_fm.get(),
+            "preboard_pm": self._pb_pm.get(),
         }
         self.destroy()
 
@@ -1179,6 +1374,20 @@ class GeneratePanel(ctk.CTkFrame):
             self._config_widgets["semester_combo"] = sem_combo_w
             self._populate_sems()
 
+            lbl("Name of Faculty (optional)", r, 0)
+            lbl("Subject (optional)", r, 1); r += 1
+            faculty_var    = ctk.StringVar()
+            cp_subject_var = ctk.StringVar()
+            entry(faculty_var,    r, 0, px=(6, 4))
+            entry(cp_subject_var, r, 1, px=(4, 14)); r += 1
+            self._config_widgets["faculty_var"]     = faculty_var
+            self._config_widgets["cp_subject_var"]  = cp_subject_var
+
+            lbl("Class Time (optional)", r, 0); r += 1
+            class_time_var = ctk.StringVar()
+            entry(class_time_var, r, 0, cspan=2); r += 1
+            self._config_widgets["class_time_var"] = class_time_var
+
         elif ttype == "single_subject":
             lbl("Semester", r, 0)
             lbl("Subject", r, 1); r += 1
@@ -1247,6 +1456,11 @@ class GeneratePanel(ctk.CTkFrame):
         if sem_num is not None:
             primary = me.expected_batch_for_semester(sem_num)
             batches = db.get_qualified_batches(sem_num, primary)
+            if not batches:
+                batches = sorted(
+                    {s["batch"] for s in db.get_all_students() if s.get("batch")},
+                    reverse=True,
+                )
         else:
             batches = db.get_distinct_values("batch")
         batch_combo = self._config_widgets.get("batch_combo")
@@ -1371,7 +1585,8 @@ class GeneratePanel(ctk.CTkFrame):
             if not title or not year:
                 self._app.notify("Enter document title and year.", "warning")
                 return
-            _run(ge.generate_coverpage, title, year, sem_db)
+            _run(ge.generate_coverpage, title, year, sem_db,
+                 _get("faculty_var"), _get("cp_subject_var"), _get("class_time_var"))
 
         elif ttype == "single_subject":
             if not sem or sem == "—" or not subj_key or subj_key == "—":
@@ -1420,8 +1635,8 @@ class GeneratePanel(ctk.CTkFrame):
                 d = dlg.result
                 _run(ge.generate_marks_ledger,
                      sem_db, batch, course_code, subject_name,
-                     d["midterm_key"], d["midterm_fm"], d["midterm_pm"],
-                     d["preboard_key"], d["preboard_fm"], d["preboard_pm"])
+                     d["midterm_fm"], d["midterm_pm"],
+                     d["preboard_fm"], d["preboard_pm"])
 
     def _on_done(self, path: str) -> None:
         self._gen_btn.configure(state="normal", text="Generate Document")
@@ -1752,25 +1967,25 @@ class MarksPanel(ctk.CTkFrame):
     def _refresh_batch_list(self, sem_num: int) -> None:
         """Populate batch dropdown with every batch relevant for sem_num.
 
-        Uses get_qualified_batches for BOTH normal and history modes so that:
-        - The primary/current-year batch always appears (for new mark entry).
-        - Any batch with recorded marks for sem_num appears (for retrieval/editing).
-        - Any batch with students explicitly enrolled in sem_num appears.
-        The distinction between normal and history mode only affects how students
-        are loaded (LEFT JOIN vs INNER JOIN), not which batches are listed.
+        Auto-selects the primary (current-year) batch when it exists, otherwise
+        the first qualified batch, so subjects update immediately on semester change.
         """
         primary = me.expected_batch_for_semester(sem_num)
         batches = db.get_qualified_batches(sem_num, primary)
         if not batches:
             batches = sorted({s["batch"] for s in db.get_all_students() if s.get("batch")})
         self._batch_combo.configure(values=["All"] + batches)
-        self._batch_var.set("All")
+        primary_str = str(primary)
+        if primary_str in batches:
+            self._batch_var.set(primary_str)
+        elif batches:
+            self._batch_var.set(batches[0])
+        else:
+            self._batch_var.set("All")
 
     def _on_hist_change(self) -> None:
-        """Re-populate the batch list when the history checkbox is toggled."""
-        sem_num = self._sem_num_map.get(self._sem_var.get())
-        if sem_num is not None:
-            self._refresh_batch_list(sem_num)
+        """History checkbox toggled — batch list is identical for both modes; preserve selection."""
+        pass
 
     # ── Load students ─────────────────────────────────────────────────────
 

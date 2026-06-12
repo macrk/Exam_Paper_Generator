@@ -456,7 +456,8 @@ def get_marks_for_subject(course_code: str, semester: str = "", batch: str = "",
                        COALESCE(m.attendance,  0) AS attendance,
                        COALESCE(m.examination, 0) AS examination,
                        COALESCE(m.assignment, 0) + COALESCE(m.attendance, 0)
-                           + COALESCE(m.examination, 0) AS total
+                           + COALESCE(m.examination, 0) AS total,
+                       CASE WHEN m.student_id IS NOT NULL THEN 1 ELSE 0 END AS has_marks
                 FROM students s
                 LEFT JOIN internal_marks m
                     ON s.student_id = m.student_id AND m.course_code = ?
@@ -494,11 +495,14 @@ def get_qualified_batches(sem_num: int, primary_batch: int) -> List[str]:
 
     A batch qualifies when any of these is true:
     1. Its year matches primary_batch (current-year logic: who should be here now).
-    2. It has students whose DB semester field = sem_num (explicitly enrolled).
-    3. It has marks already recorded for sem_num (historical data from prior years).
-
-    Condition 3 ensures past semesters remain reachable even after students advance
-    and the DB semester field no longer matches.
+    2. DB semester >= sem_num - 1 — the batch has advanced to at least the semester
+                                     immediately before sem_num, meaning they have
+                                     completed or are currently working on sem_num.
+                                     This single range condition replaces narrow ±1
+                                     point checks and ensures that a batch available
+                                     in semester K is also available in every earlier
+                                     semester (1 … K).
+    3. Has marks recorded for sem_num — historical access regardless of DB semester.
     """
     with _conn() as con:
         rows = con.execute("""
@@ -507,7 +511,10 @@ def get_qualified_batches(sem_num: int, primary_batch: int) -> List[str]:
             WHERE s.batch IS NOT NULL AND s.batch != ''
               AND (
                   CAST(s.batch AS INTEGER) = ?
-                  OR s.semester = ?
+                  OR (
+                      s.semester IS NOT NULL AND s.semester != ''
+                      AND CAST(s.semester AS INTEGER) >= ?
+                  )
                   OR EXISTS (
                       SELECT 1 FROM internal_marks m
                       WHERE m.student_id = s.student_id
@@ -515,7 +522,7 @@ def get_qualified_batches(sem_num: int, primary_batch: int) -> List[str]:
                   )
               )
             ORDER BY CAST(s.batch AS INTEGER) DESC
-        """, (primary_batch, str(sem_num), sem_num)).fetchall()
+        """, (primary_batch, sem_num - 1, sem_num)).fetchall()
     return [r[0] for r in rows]
 
 

@@ -1,0 +1,2506 @@
+
+                    <div class="row"><div class="col-xs-3 text-left info-left"><br>  </div><div class="col-xs-6 text-center"><b>&nbsp;Universal College Pvt.Ltd</b><br><b>&nbsp;Maitidevi, Kathmandu</h4> Student's Attendance Report  </div><div class="col-xs-3 text-right"></div></div><br><table border='1'></table>
+<div class="table-scroll-container"><table border='1'><thead>
+<tr>
+<th> S.N </th>
+<th>Student Name</th>
+<th>Registration No.</th>
+<th>School ID</th>
+<th>CRN</th>
+<th>Subject</th>
+<th>2083/02/19</th>
+<th>2083/02/20</th>
+<th>2083/02/21</th>
+<th>2083/02/22</th>
+<th>2083/02/25</th>
+<th>2083/02/26</th>
+<th>2083/02/27</th>
+<th>2083/02/28</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Aastha Shrestha 8150011</td>
+<td>6-2-361-67-2024</td>
+<td>8150011</td>
+<td>21</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Aastha Shrestha 8150011</td>
+<td>6-2-361-67-2024</td>
+<td>8150011</td>
+<td>21</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Aastha Shrestha 8150011</td>
+<td>6-2-361-67-2024</td>
+<td>8150011</td>
+<td>21</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Aastha Shrestha 8150011</td>
+<td>6-2-361-67-2024</td>
+<td>8150011</td>
+<td>21</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Aastha Shrestha 8150011</td>
+<td>6-2-361-67-2024</td>
+<td>8150011</td>
+<td>21</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Abhises Prasad Sah 8150024</td>
+<td>6-2-361-68-2024</td>
+<td>8150024</td>
+<td>34</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Abhises Prasad Sah 8150024</td>
+<td>6-2-361-68-2024</td>
+<td>8150024</td>
+<td>34</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Abhises Prasad Sah 8150024</td>
+<td>6-2-361-68-2024</td>
+<td>8150024</td>
+<td>34</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Abhises Prasad Sah 8150024</td>
+<td>6-2-361-68-2024</td>
+<td>8150024</td>
+<td>34</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Abhises Prasad Sah 8150024</td>
+<td>6-2-361-68-2024</td>
+<td>8150024</td>
+<td>34</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Ambika Kafle 8150028</td>
+<td>6-2-361-70-2024</td>
+<td>8150028</td>
+<td>38</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Ambika Kafle 8150028</td>
+<td>6-2-361-70-2024</td>
+<td>8150028</td>
+<td>38</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Ambika Kafle 8150028</td>
+<td>6-2-361-70-2024</td>
+<td>8150028</td>
+<td>38</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Ambika Kafle 8150028</td>
+<td>6-2-361-70-2024</td>
+<td>8150028</td>
+<td>38</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Ambika Kafle 8150028</td>
+<td>6-2-361-70-2024</td>
+<td>8150028</td>
+<td>38</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Anish Kumar Saphi 8150008</td>
+<td>6-2-361-71-2024</td>
+<td>8150008</td>
+<td>18</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Anish Kumar Saphi 8150008</td>
+<td>6-2-361-71-2024</td>
+<td>8150008</td>
+<td>18</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Anish Kumar Saphi 8150008</td>
+<td>6-2-361-71-2024</td>
+<td>8150008</td>
+<td>18</td>
+<td>Operating System</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Anish Kumar Saphi 8150008</td>
+<td>6-2-361-71-2024</td>
+<td>8150008</td>
+<td>18</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Anish Kumar Saphi 8150008</td>
+<td>6-2-361-71-2024</td>
+<td>8150008</td>
+<td>18</td>
+<td>Software Engineering</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Anurag Yadav 8150005</td>
+<td>6-2-361-72-2024</td>
+<td>8150005</td>
+<td>15</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Anurag Yadav 8150005</td>
+<td>6-2-361-72-2024</td>
+<td>8150005</td>
+<td>15</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Anurag Yadav 8150005</td>
+<td>6-2-361-72-2024</td>
+<td>8150005</td>
+<td>15</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Anurag Yadav 8150005</td>
+<td>6-2-361-72-2024</td>
+<td>8150005</td>
+<td>15</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Anurag Yadav 8150005</td>
+<td>6-2-361-72-2024</td>
+<td>8150005</td>
+<td>15</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Arun Bhandari 8150001</td>
+<td>6-2-361-73-2024</td>
+<td>8150001</td>
+<td>11</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Arun Bhandari 8150001</td>
+<td>6-2-361-73-2024</td>
+<td>8150001</td>
+<td>11</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Arun Bhandari 8150001</td>
+<td>6-2-361-73-2024</td>
+<td>8150001</td>
+<td>11</td>
+<td>Operating System</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Arun Bhandari 8150001</td>
+<td>6-2-361-73-2024</td>
+<td>8150001</td>
+<td>11</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Arun Bhandari 8150001</td>
+<td>6-2-361-73-2024</td>
+<td>8150001</td>
+<td>11</td>
+<td>Software Engineering</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Bibek Kumar Singh 8150022</td>
+<td>6-2-361-74-2024</td>
+<td>8150022</td>
+<td>32</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Bibek Kumar Singh 8150022</td>
+<td>6-2-361-74-2024</td>
+<td>8150022</td>
+<td>32</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Bibek Kumar Singh 8150022</td>
+<td>6-2-361-74-2024</td>
+<td>8150022</td>
+<td>32</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Bibek Kumar Singh 8150022</td>
+<td>6-2-361-74-2024</td>
+<td>8150022</td>
+<td>32</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Bibek Kumar Singh 8150022</td>
+<td>6-2-361-74-2024</td>
+<td>8150022</td>
+<td>32</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Bishal Bhattarai 8150021</td>
+<td>6-2-361-75-2024</td>
+<td>8150021</td>
+<td>31</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Bishal Bhattarai 8150021</td>
+<td>6-2-361-75-2024</td>
+<td>8150021</td>
+<td>31</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Bishal Bhattarai 8150021</td>
+<td>6-2-361-75-2024</td>
+<td>8150021</td>
+<td>31</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Bishal Bhattarai 8150021</td>
+<td>6-2-361-75-2024</td>
+<td>8150021</td>
+<td>31</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Bishal Bhattarai 8150021</td>
+<td>6-2-361-75-2024</td>
+<td>8150021</td>
+<td>31</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Chebik Khadghi 8150013</td>
+<td>6-2-361-76-2024</td>
+<td>8150013</td>
+<td>23</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Chebik Khadghi 8150013</td>
+<td>6-2-361-76-2024</td>
+<td>8150013</td>
+<td>23</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Chebik Khadghi 8150013</td>
+<td>6-2-361-76-2024</td>
+<td>8150013</td>
+<td>23</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Chebik Khadghi 8150013</td>
+<td>6-2-361-76-2024</td>
+<td>8150013</td>
+<td>23</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Chebik Khadghi 8150013</td>
+<td>6-2-361-76-2024</td>
+<td>8150013</td>
+<td>23</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Danish Ekbal Ahmad 8150010</td>
+<td>6-2-361-77-2024</td>
+<td>8150010</td>
+<td>20</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Danish Ekbal Ahmad 8150010</td>
+<td>6-2-361-77-2024</td>
+<td>8150010</td>
+<td>20</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>48</td>
+<td>Danish Ekbal Ahmad 8150010</td>
+<td>6-2-361-77-2024</td>
+<td>8150010</td>
+<td>20</td>
+<td>Operating System</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Danish Ekbal Ahmad 8150010</td>
+<td>6-2-361-77-2024</td>
+<td>8150010</td>
+<td>20</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Danish Ekbal Ahmad 8150010</td>
+<td>6-2-361-77-2024</td>
+<td>8150010</td>
+<td>20</td>
+<td>Software Engineering</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>51</td>
+<td>Jenish Khadka 8150031</td>
+<td>6-2-361-78-2024</td>
+<td>8150031</td>
+<td>41</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Jenish Khadka 8150031</td>
+<td>6-2-361-78-2024</td>
+<td>8150031</td>
+<td>41</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Jenish Khadka 8150031</td>
+<td>6-2-361-78-2024</td>
+<td>8150031</td>
+<td>41</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>54</td>
+<td>Jenish Khadka 8150031</td>
+<td>6-2-361-78-2024</td>
+<td>8150031</td>
+<td>41</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Jenish Khadka 8150031</td>
+<td>6-2-361-78-2024</td>
+<td>8150031</td>
+<td>41</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Jyoti Thakur 8150034</td>
+<td>6-2-361-79-2024</td>
+<td>8150034</td>
+<td>44</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>57</td>
+<td>Jyoti Thakur 8150034</td>
+<td>6-2-361-79-2024</td>
+<td>8150034</td>
+<td>44</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Jyoti Thakur 8150034</td>
+<td>6-2-361-79-2024</td>
+<td>8150034</td>
+<td>44</td>
+<td>Operating System</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Jyoti Thakur 8150034</td>
+<td>6-2-361-79-2024</td>
+<td>8150034</td>
+<td>44</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Jyoti Thakur 8150034</td>
+<td>6-2-361-79-2024</td>
+<td>8150034</td>
+<td>44</td>
+<td>Software Engineering</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>61</td>
+<td>Karina Adhikari 8150035</td>
+<td>6-2-361-80-2024</td>
+<td>8150035</td>
+<td>45</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>62</td>
+<td>Karina Adhikari 8150035</td>
+<td>6-2-361-80-2024</td>
+<td>8150035</td>
+<td>45</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>63</td>
+<td>Karina Adhikari 8150035</td>
+<td>6-2-361-80-2024</td>
+<td>8150035</td>
+<td>45</td>
+<td>Operating System</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>64</td>
+<td>Karina Adhikari 8150035</td>
+<td>6-2-361-80-2024</td>
+<td>8150035</td>
+<td>45</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>65</td>
+<td>Karina Adhikari 8150035</td>
+<td>6-2-361-80-2024</td>
+<td>8150035</td>
+<td>45</td>
+<td>Software Engineering</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>66</td>
+<td>Mohammad Altaf Khan 8150007</td>
+<td>6-2-361-81-2024</td>
+<td>8150007</td>
+<td>17</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>67</td>
+<td>Mohammad Altaf Khan 8150007</td>
+<td>6-2-361-81-2024</td>
+<td>8150007</td>
+<td>17</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>68</td>
+<td>Mohammad Altaf Khan 8150007</td>
+<td>6-2-361-81-2024</td>
+<td>8150007</td>
+<td>17</td>
+<td>Operating System</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>69</td>
+<td>Mohammad Altaf Khan 8150007</td>
+<td>6-2-361-81-2024</td>
+<td>8150007</td>
+<td>17</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>70</td>
+<td>Mohammad Altaf Khan 8150007</td>
+<td>6-2-361-81-2024</td>
+<td>8150007</td>
+<td>17</td>
+<td>Software Engineering</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>71</td>
+<td>Mohammad Mahtab Khan 8150009</td>
+<td>6-2-361-82-2024</td>
+<td>8150009</td>
+<td>19</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>72</td>
+<td>Mohammad Mahtab Khan 8150009</td>
+<td>6-2-361-82-2024</td>
+<td>8150009</td>
+<td>19</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>73</td>
+<td>Mohammad Mahtab Khan 8150009</td>
+<td>6-2-361-82-2024</td>
+<td>8150009</td>
+<td>19</td>
+<td>Operating System</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>74</td>
+<td>Mohammad Mahtab Khan 8150009</td>
+<td>6-2-361-82-2024</td>
+<td>8150009</td>
+<td>19</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>75</td>
+<td>Mohammad Mahtab Khan 8150009</td>
+<td>6-2-361-82-2024</td>
+<td>8150009</td>
+<td>19</td>
+<td>Software Engineering</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>76</td>
+<td>Nabin Ayer 8150019</td>
+<td>6-2-361-83-2024</td>
+<td>8150019</td>
+<td>29</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>77</td>
+<td>Nabin Ayer 8150019</td>
+<td>6-2-361-83-2024</td>
+<td>8150019</td>
+<td>29</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>78</td>
+<td>Nabin Ayer 8150019</td>
+<td>6-2-361-83-2024</td>
+<td>8150019</td>
+<td>29</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Nabin Ayer 8150019</td>
+<td>6-2-361-83-2024</td>
+<td>8150019</td>
+<td>29</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>80</td>
+<td>Nabin Ayer 8150019</td>
+<td>6-2-361-83-2024</td>
+<td>8150019</td>
+<td>29</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>81</td>
+<td>Nirvic Shahi 8150014</td>
+<td>6-2-361-89-2024</td>
+<td>8150014</td>
+<td>24</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+</tr>
+<tr>
+<td>82</td>
+<td>Nirvic Shahi 8150014</td>
+<td>6-2-361-89-2024</td>
+<td>8150014</td>
+<td>24</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>83</td>
+<td>Nirvic Shahi 8150014</td>
+<td>6-2-361-89-2024</td>
+<td>8150014</td>
+<td>24</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>84</td>
+<td>Nirvic Shahi 8150014</td>
+<td>6-2-361-89-2024</td>
+<td>8150014</td>
+<td>24</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>85</td>
+<td>Nirvic Shahi 8150014</td>
+<td>6-2-361-89-2024</td>
+<td>8150014</td>
+<td>24</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>86</td>
+<td>Prabesh Gautam 8150026</td>
+<td>6-2-361-84-2024</td>
+<td>8150026</td>
+<td>36</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>87</td>
+<td>Prabesh Gautam 8150026</td>
+<td>6-2-361-84-2024</td>
+<td>8150026</td>
+<td>36</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>88</td>
+<td>Prabesh Gautam 8150026</td>
+<td>6-2-361-84-2024</td>
+<td>8150026</td>
+<td>36</td>
+<td>Operating System</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>89</td>
+<td>Prabesh Gautam 8150026</td>
+<td>6-2-361-84-2024</td>
+<td>8150026</td>
+<td>36</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>90</td>
+<td>Prabesh Gautam 8150026</td>
+<td>6-2-361-84-2024</td>
+<td>8150026</td>
+<td>36</td>
+<td>Software Engineering</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>91</td>
+<td>Prabin Raj Shretha 8150003</td>
+<td>6-2-361-85-2024</td>
+<td>8150003</td>
+<td>13</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>92</td>
+<td>Prabin Raj Shretha 8150003</td>
+<td>6-2-361-85-2024</td>
+<td>8150003</td>
+<td>13</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>93</td>
+<td>Prabin Raj Shretha 8150003</td>
+<td>6-2-361-85-2024</td>
+<td>8150003</td>
+<td>13</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>94</td>
+<td>Prabin Raj Shretha 8150003</td>
+<td>6-2-361-85-2024</td>
+<td>8150003</td>
+<td>13</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>95</td>
+<td>Prabin Raj Shretha 8150003</td>
+<td>6-2-361-85-2024</td>
+<td>8150003</td>
+<td>13</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>96</td>
+<td>Pranesh Rai 8150015</td>
+<td>6-2-361-86-2024</td>
+<td>8150015</td>
+<td>25</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>97</td>
+<td>Pranesh Rai 8150015</td>
+<td>6-2-361-86-2024</td>
+<td>8150015</td>
+<td>25</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>98</td>
+<td>Pranesh Rai 8150015</td>
+<td>6-2-361-86-2024</td>
+<td>8150015</td>
+<td>25</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>99</td>
+<td>Pranesh Rai 8150015</td>
+<td>6-2-361-86-2024</td>
+<td>8150015</td>
+<td>25</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Pranesh Rai 8150015</td>
+<td>6-2-361-86-2024</td>
+<td>8150015</td>
+<td>25</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>101</td>
+<td>Rabi Gurung 8150023</td>
+<td>6-2-361-87-2024</td>
+<td>8150023</td>
+<td>33</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Rabi Gurung 8150023</td>
+<td>6-2-361-87-2024</td>
+<td>8150023</td>
+<td>33</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>103</td>
+<td>Rabi Gurung 8150023</td>
+<td>6-2-361-87-2024</td>
+<td>8150023</td>
+<td>33</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>104</td>
+<td>Rabi Gurung 8150023</td>
+<td>6-2-361-87-2024</td>
+<td>8150023</td>
+<td>33</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>105</td>
+<td>Rabi Gurung 8150023</td>
+<td>6-2-361-87-2024</td>
+<td>8150023</td>
+<td>33</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>106</td>
+<td>RIjan Pokhrel 8150004</td>
+<td>6-2-361-88-2024</td>
+<td>8150004</td>
+<td>14</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>107</td>
+<td>RIjan Pokhrel 8150004</td>
+<td>6-2-361-88-2024</td>
+<td>8150004</td>
+<td>14</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>108</td>
+<td>RIjan Pokhrel 8150004</td>
+<td>6-2-361-88-2024</td>
+<td>8150004</td>
+<td>14</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>109</td>
+<td>RIjan Pokhrel 8150004</td>
+<td>6-2-361-88-2024</td>
+<td>8150004</td>
+<td>14</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>110</td>
+<td>RIjan Pokhrel 8150004</td>
+<td>6-2-361-88-2024</td>
+<td>8150004</td>
+<td>14</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>111</td>
+<td>Rohit Kumar Patel 8150038</td>
+<td>6-2-361-90-2024</td>
+<td>8150038</td>
+<td>48</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>112</td>
+<td>Rohit Kumar Patel 8150038</td>
+<td>6-2-361-90-2024</td>
+<td>8150038</td>
+<td>48</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>113</td>
+<td>Rohit Kumar Patel 8150038</td>
+<td>6-2-361-90-2024</td>
+<td>8150038</td>
+<td>48</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>114</td>
+<td>Rohit Kumar Patel 8150038</td>
+<td>6-2-361-90-2024</td>
+<td>8150038</td>
+<td>48</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>115</td>
+<td>Rohit Kumar Patel 8150038</td>
+<td>6-2-361-90-2024</td>
+<td>8150038</td>
+<td>48</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>116</td>
+<td>Sameer Chhetri 8150006</td>
+<td>6-2-361-91-2024</td>
+<td>8150006</td>
+<td>16</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>117</td>
+<td>Sameer Chhetri 8150006</td>
+<td>6-2-361-91-2024</td>
+<td>8150006</td>
+<td>16</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>118</td>
+<td>Sameer Chhetri 8150006</td>
+<td>6-2-361-91-2024</td>
+<td>8150006</td>
+<td>16</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>119</td>
+<td>Sameer Chhetri 8150006</td>
+<td>6-2-361-91-2024</td>
+<td>8150006</td>
+<td>16</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>120</td>
+<td>Sameer Chhetri 8150006</td>
+<td>6-2-361-91-2024</td>
+<td>8150006</td>
+<td>16</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>121</td>
+<td>Samira Gautam 8150037</td>
+<td>6-2-361-92-2024</td>
+<td>8150037</td>
+<td>47</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>122</td>
+<td>Samira Gautam 8150037</td>
+<td>6-2-361-92-2024</td>
+<td>8150037</td>
+<td>47</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>123</td>
+<td>Samira Gautam 8150037</td>
+<td>6-2-361-92-2024</td>
+<td>8150037</td>
+<td>47</td>
+<td>Operating System</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>124</td>
+<td>Samira Gautam 8150037</td>
+<td>6-2-361-92-2024</td>
+<td>8150037</td>
+<td>47</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>125</td>
+<td>Samira Gautam 8150037</td>
+<td>6-2-361-92-2024</td>
+<td>8150037</td>
+<td>47</td>
+<td>Software Engineering</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>126</td>
+<td>Sujan Dhakal 8150036</td>
+<td>6-2-361-94-2024</td>
+<td>8150036</td>
+<td>46</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>127</td>
+<td>Sujan Dhakal 8150036</td>
+<td>6-2-361-94-2024</td>
+<td>8150036</td>
+<td>46</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>128</td>
+<td>Sujan Dhakal 8150036</td>
+<td>6-2-361-94-2024</td>
+<td>8150036</td>
+<td>46</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>129</td>
+<td>Sujan Dhakal 8150036</td>
+<td>6-2-361-94-2024</td>
+<td>8150036</td>
+<td>46</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>130</td>
+<td>Sujan Dhakal 8150036</td>
+<td>6-2-361-94-2024</td>
+<td>8150036</td>
+<td>46</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>131</td>
+<td>Suman Basnet 8150018</td>
+<td>6-2-361-95-2024</td>
+<td>8150018</td>
+<td>28</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>132</td>
+<td>Suman Basnet 8150018</td>
+<td>6-2-361-95-2024</td>
+<td>8150018</td>
+<td>28</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>133</td>
+<td>Suman Basnet 8150018</td>
+<td>6-2-361-95-2024</td>
+<td>8150018</td>
+<td>28</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>134</td>
+<td>Suman Basnet 8150018</td>
+<td>6-2-361-95-2024</td>
+<td>8150018</td>
+<td>28</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>135</td>
+<td>Suman Basnet 8150018</td>
+<td>6-2-361-95-2024</td>
+<td>8150018</td>
+<td>28</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>136</td>
+<td>Suraj Bhatta 8150030</td>
+<td>6-2-361-96-2024</td>
+<td>8150030</td>
+<td>40</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>137</td>
+<td>Suraj Bhatta 8150030</td>
+<td>6-2-361-96-2024</td>
+<td>8150030</td>
+<td>40</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>138</td>
+<td>Suraj Bhatta 8150030</td>
+<td>6-2-361-96-2024</td>
+<td>8150030</td>
+<td>40</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>139</td>
+<td>Suraj Bhatta 8150030</td>
+<td>6-2-361-96-2024</td>
+<td>8150030</td>
+<td>40</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>140</td>
+<td>Suraj Bhatta 8150030</td>
+<td>6-2-361-96-2024</td>
+<td>8150030</td>
+<td>40</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>141</td>
+<td>Ujal Pyakurel 8150033</td>
+<td>6-2-361-97-2024</td>
+<td>8150033</td>
+<td>43</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>142</td>
+<td>Ujal Pyakurel 8150033</td>
+<td>6-2-361-97-2024</td>
+<td>8150033</td>
+<td>43</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>143</td>
+<td>Ujal Pyakurel 8150033</td>
+<td>6-2-361-97-2024</td>
+<td>8150033</td>
+<td>43</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>144</td>
+<td>Ujal Pyakurel 8150033</td>
+<td>6-2-361-97-2024</td>
+<td>8150033</td>
+<td>43</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>145</td>
+<td>Ujal Pyakurel 8150033</td>
+<td>6-2-361-97-2024</td>
+<td>8150033</td>
+<td>43</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>146</td>
+<td>Umesh Ghimire 8150016</td>
+<td>6-2-361-98-2024</td>
+<td>8150016</td>
+<td>26</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>147</td>
+<td>Umesh Ghimire 8150016</td>
+<td>6-2-361-98-2024</td>
+<td>8150016</td>
+<td>26</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>148</td>
+<td>Umesh Ghimire 8150016</td>
+<td>6-2-361-98-2024</td>
+<td>8150016</td>
+<td>26</td>
+<td>Operating System</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+</tr>
+<tr>
+<td>149</td>
+<td>Umesh Ghimire 8150016</td>
+<td>6-2-361-98-2024</td>
+<td>8150016</td>
+<td>26</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>150</td>
+<td>Umesh Ghimire 8150016</td>
+<td>6-2-361-98-2024</td>
+<td>8150016</td>
+<td>26</td>
+<td>Software Engineering</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>151</td>
+<td>Upasana Awasthi 8150032</td>
+<td>6-2-361-99-2024</td>
+<td>8150032</td>
+<td>42</td>
+<td>Database Management System</td>
+<td>-</td>
+<td>A</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>A</td>
+</tr>
+<tr>
+<td>152</td>
+<td>Upasana Awasthi 8150032</td>
+<td>6-2-361-99-2024</td>
+<td>8150032</td>
+<td>42</td>
+<td>Numerical Methods</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>153</td>
+<td>Upasana Awasthi 8150032</td>
+<td>6-2-361-99-2024</td>
+<td>8150032</td>
+<td>42</td>
+<td>Operating System</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>P</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>A</td>
+</tr>
+<tr>
+<td>154</td>
+<td>Upasana Awasthi 8150032</td>
+<td>6-2-361-99-2024</td>
+<td>8150032</td>
+<td>42</td>
+<td>Scripting Language</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+<tr>
+<td>155</td>
+<td>Upasana Awasthi 8150032</td>
+<td>6-2-361-99-2024</td>
+<td>8150032</td>
+<td>42</td>
+<td>Software Engineering</td>
+<td>A</td>
+<td>A</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+<td>-</td>
+<td>P</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+                
